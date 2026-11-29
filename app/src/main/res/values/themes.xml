@@ -39,7 +39,7 @@
         <item name="android:importantForAccessibility">no</item>
     </style>
 
-    <!-- Tile label -->
+    <!-- Tile label: Material 3 Title Small, autosized between the dimens bounds. -->
     <style name="Widget.QuickSlate.TileLabel" parent="">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
@@ -48,8 +48,12 @@
         <item name="android:textAlignment">center</item>
         <item name="android:textAppearance">@style/TextAppearance.Material3.TitleSmall</item>
         <item name="android:textColor">?attr/colorOnSurface</item>
-        <item name="android:maxLines">2</item>
+        <item name="android:maxLines">1</item>
         <item name="android:ellipsize">end</item>
+        <item name="autoSizeTextType">uniform</item>
+        <item name="autoSizeMinTextSize">@dimen/tile_label_text_min</item>
+        <item name="autoSizeMaxTextSize">@dimen/tile_label_text_max</item>
+        <item name="autoSizeStepGranularity">@dimen/tile_label_text_step</item>
     </style>
 
     <!-- Settings screen title -->
@@ -182,6 +186,22 @@
     <style name="ShapeAppearance.QuickSlate.Circle" parent="">
         <item name="cornerFamily">rounded</item>
         <item name="cornerSize">50%</item>
+    </style>
+
+    <!-- Invisible host for the keyboard picker: edge-to-edge, no dim, no animation. -->
+    <style name="Theme.QuickSlate.Invisible" parent="@android:style/Theme.Translucent.NoTitleBar">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowAnimationStyle">@null</item>
+        <item name="android:windowDisablePreview">true</item>
+        <item name="android:backgroundDimEnabled">false</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:enforceStatusBarContrast">false</item>
+        <item name="android:enforceNavigationBarContrast">false</item>
     </style>
 
 </resources>

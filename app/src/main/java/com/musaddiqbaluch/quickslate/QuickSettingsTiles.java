@@ -1,8 +1,6 @@
-
 package com.musaddiqbaluch.quickslate;
 
 import android.app.PendingIntent;
-import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.graphics.drawable.Icon;
 import android.os.Build;
@@ -21,7 +19,7 @@ public final class QuickSettingsTiles {
         // Utility container.
     }
 
-    public abstract static class BaseTileService extends TileService {
+        public abstract static class BaseTileService extends TileService {
 
         protected abstract int getDestination();
 
@@ -51,12 +49,7 @@ public final class QuickSettingsTiles {
                 tile.setContentDescription(label);
             }
 
-            tile.setIcon(
-                    Icon.createWithResource(
-                            this,
-                            getIconResource()
-                    )
-            );
+            tile.setIcon(Icon.createWithResource(this, getIconResource()));
 
             // These are shortcuts, not state-changing toggles.
             tile.setState(Tile.STATE_INACTIVE);
@@ -69,18 +62,18 @@ public final class QuickSettingsTiles {
             super.onClick();
 
             List<Intent> intents =
-                    MainActivity.createSettingsIntents(
-                            this,
-                            getDestination()
-                    );
+                    MainActivity.createSettingsIntents(this, getDestination());
+
+            // Unsupported on this device: do nothing.
+            if (intents.isEmpty()) {
+                return;
+            }
 
             for (int i = 0; i < intents.size(); i++) {
 
                 Intent intent = intents.get(i);
 
-                intent.addFlags(
-                        Intent.FLAG_ACTIVITY_NEW_TASK
-                );
+                intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
 
                 try {
 
@@ -104,49 +97,12 @@ public final class QuickSettingsTiles {
 
                     return;
 
-                } catch (ActivityNotFoundException exception) {
-
-                    Log.w(
-                            TAG,
-                            "Settings screen unavailable: "
-                                    + intent.getAction(),
-                            exception
-                    );
-
-                } catch (SecurityException exception) {
-
-                    Log.w(
-                            TAG,
-                            "Settings screen access denied: "
-                                    + intent.getAction(),
-                            exception
-                    );
-
-                } catch (IllegalArgumentException exception) {
-
-                    Log.w(
-                            TAG,
-                            "Invalid settings intent: "
-                                    + intent.getAction(),
-                            exception
-                    );
-
-                } catch (IllegalStateException exception) {
-
-                    Log.w(
-                            TAG,
-                            "Could not launch settings screen: "
-                                    + intent.getAction(),
-                            exception
-                    );
+                } catch (RuntimeException exception) {
+                    Log.w(TAG, "Could not launch: " + intent.getAction(), exception);
                 }
             }
 
-            Toast.makeText(
-                    this,
-                    R.string.settings_unavailable,
-                    Toast.LENGTH_SHORT
-            ).show();
+            Toast.makeText(this, R.string.unsupported_on_device, Toast.LENGTH_SHORT).show();
         }
     }
 
@@ -381,6 +337,204 @@ public final class QuickSettingsTiles {
         @Override
         protected int getIconResource() {
             return R.drawable.ic_storage;
+        }
+    }
+
+    public static final class VpnTile extends BaseTileService {
+
+        @Override
+        protected int getDestination() {
+            return MainActivity.DEST_VPN;
+        }
+
+        @Override
+        protected int getLabelResource() {
+            return R.string.qs_vpn;
+        }
+
+        @Override
+        protected int getIconResource() {
+            return R.drawable.ic_vpn_key;
+        }
+    }
+
+    public static final class PrivacySecurityTile extends BaseTileService {
+
+        @Override
+        protected int getDestination() {
+            return MainActivity.DEST_PRIVACY_SECURITY;
+        }
+
+        @Override
+        protected int getLabelResource() {
+            return R.string.qs_privacy_security;
+        }
+
+        @Override
+        protected int getIconResource() {
+            return R.drawable.ic_lock;
+        }
+    }
+
+    public static final class SoundVibrationTile extends BaseTileService {
+
+        @Override
+        protected int getDestination() {
+            return MainActivity.DEST_SOUND_VIBRATION;
+        }
+
+        @Override
+        protected int getLabelResource() {
+            return R.string.qs_sound_vibration;
+        }
+
+        @Override
+        protected int getIconResource() {
+            return R.drawable.ic_mobile_sound;
+        }
+    }
+
+    public static final class DataUsageTile extends BaseTileService {
+
+        @Override
+        protected int getDestination() {
+            return MainActivity.DEST_DATA_USAGE;
+        }
+
+        @Override
+        protected int getLabelResource() {
+            return R.string.qs_data_usage;
+        }
+
+        @Override
+        protected int getIconResource() {
+            return R.drawable.ic_data_usage;
+        }
+    }
+
+    public static final class AlarmsRemindersTile extends BaseTileService {
+
+        @Override
+        protected int getDestination() {
+            return MainActivity.DEST_ALARMS_REMINDERS;
+        }
+
+        @Override
+        protected int getLabelResource() {
+            return R.string.qs_alarms_reminders;
+        }
+
+        @Override
+        protected int getIconResource() {
+            return R.drawable.ic_alarm;
+        }
+    }
+
+    public static final class KeyboardTile extends BaseTileService {
+
+        @Override
+        protected int getDestination() {
+            return MainActivity.DEST_KEYBOARD;
+        }
+
+        @Override
+        protected int getLabelResource() {
+            return R.string.qs_keyboard;
+        }
+
+        @Override
+        protected int getIconResource() {
+            return R.drawable.ic_keyboard_switch;
+        }
+    }
+
+    public static final class DateTimeTile extends BaseTileService {
+
+        @Override
+        protected int getDestination() {
+            return MainActivity.DEST_DATE_TIME;
+        }
+
+        @Override
+        protected int getLabelResource() {
+            return R.string.qs_date_time;
+        }
+
+        @Override
+        protected int getIconResource() {
+            return R.drawable.ic_schedule;
+        }
+    }
+
+    public static final class LanguageTile extends BaseTileService {
+
+        @Override
+        protected int getDestination() {
+            return MainActivity.DEST_LANGUAGE;
+        }
+
+        @Override
+        protected int getLabelResource() {
+            return R.string.qs_language;
+        }
+
+        @Override
+        protected int getIconResource() {
+            return R.drawable.ic_language;
+        }
+    }
+
+    public static final class OpenByDefaultTile extends BaseTileService {
+
+        @Override
+        protected int getDestination() {
+            return MainActivity.DEST_OPEN_BY_DEFAULT;
+        }
+
+        @Override
+        protected int getLabelResource() {
+            return R.string.qs_open_by_default;
+        }
+
+        @Override
+        protected int getIconResource() {
+            return R.drawable.ic_open_in_new;
+        }
+    }
+
+    public static final class ContactlessPaymentsTile extends BaseTileService {
+
+        @Override
+        protected int getDestination() {
+            return MainActivity.DEST_CONTACTLESS_PAYMENTS;
+        }
+
+        @Override
+        protected int getLabelResource() {
+            return R.string.qs_contactless_payments;
+        }
+
+        @Override
+        protected int getIconResource() {
+            return R.drawable.ic_contactless;
+        }
+    }
+
+    public static final class AccountsTile extends BaseTileService {
+
+        @Override
+        protected int getDestination() {
+            return MainActivity.DEST_ACCOUNTS;
+        }
+
+        @Override
+        protected int getLabelResource() {
+            return R.string.qs_accounts;
+        }
+
+        @Override
+        protected int getIconResource() {
+            return R.drawable.ic_account_circle;
         }
     }
 }

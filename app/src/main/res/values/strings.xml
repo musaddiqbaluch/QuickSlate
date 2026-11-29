@@ -21,6 +21,17 @@
     <string name="tile_modify_system_settings">Modify settings</string>
     <string name="tile_display_over_other_apps">Display over apps</string>
     <string name="tile_storage">Storage access</string>
+    <string name="tile_vpn">VPN settings</string>
+    <string name="tile_privacy_security">Privacy &amp; security</string>
+    <string name="tile_sound_vibration">Sound &amp; vibration</string>
+    <string name="tile_data_usage">Data usage</string>
+    <string name="tile_alarms_reminders">Alarms &amp; reminders</string>
+    <string name="tile_keyboard">Keyboard switch </string>
+    <string name="tile_date_time">Date &amp; time</string>
+    <string name="tile_language">Language</string>
+    <string name="tile_open_by_default">Open by default</string>
+    <string name="tile_contactless_payments">NFC payments</string>
+    <string name="tile_accounts">Accounts</string>
 
     <!-- Quick Settings tile labels -->
     <string name="qs_accessibility">Accessibility</string>
@@ -36,6 +47,17 @@
     <string name="qs_modify_settings">System settings</string>
     <string name="qs_overlay">Display over apps</string>
     <string name="qs_storage">Storage access</string>
+    <string name="qs_vpn">VPN settings</string>
+    <string name="qs_privacy_security">Privacy &amp; security</string>
+    <string name="qs_sound_vibration">Sound &amp; vibration</string>
+    <string name="qs_data_usage">Data usage</string>
+    <string name="qs_alarms_reminders">Alarms &amp; reminders</string>
+    <string name="qs_keyboard">Keyboard switch</string>
+    <string name="qs_date_time">Date &amp; time</string>
+    <string name="qs_language">Language</string>
+    <string name="qs_open_by_default">Open by default</string>
+    <string name="qs_contactless_payments">NFC payments</string>
+    <string name="qs_accounts">Accounts</string>
 
     <!-- Errors -->
     <string name="settings_unavailable">This settings screen isn\'t available on your device.</string>
@@ -57,7 +79,7 @@
 
     <!-- Developer information -->
     <string name="dev_name">Musaddiq Baluch</string>
-    <string name="dev_description">I build Android apps, experiment with ideas, and enjoy turning simple thoughts into something useful.</string>
+    <string name="dev_description">No craft is ever truly finished, nor is any discovery the last. What one generation creates, another will question, refine, and remake. And so the work continues, long after its makers are gone.</string>
 
     <!-- Settings rows -->
     <string name="setting_source_code">Source code</string>
@@ -103,5 +125,7 @@
     <string name="licenses_material_title">Material Components for Android</string>
     <string name="licenses_material_body">Copyright Google LLC. Licensed under the Apache License 2.0.</string>
     <string name="github_button">GitHub</string>
+    
+        <string name="unsupported_on_device">This isn\'t supported on your device.</string>
 
 </resources>

@@ -6,6 +6,9 @@ import android.content.Intent;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.graphics.Color;
+import android.content.res.ColorStateList;
+import com.google.android.material.appbar.AppBarLayout;
+import com.google.android.material.appbar.CollapsingToolbarLayout;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -31,288 +34,268 @@ import com.google.android.material.materialswitch.MaterialSwitch;
 
 public class SettingsActivity extends AppCompatActivity {
 
-    private static final String SOURCE_CODE_URL =
-            "https://github.com/musaddiqbaluch/QuickSlate";
+  private static final String SOURCE_CODE_URL = "https://github.com/musaddiqbaluch/QuickSlate";
 
-    // Placeholder URL. Add a LICENSE file to the main branch later.
-    private static final String LICENSE_URL =
-            "https://github.com/musaddiqbaluch/QuickSlate/blob/main/LICENSE";
+  // Placeholder URL. Add a LICENSE file to the main branch later.
+  private static final String LICENSE_URL = "https://github.com/musaddiqbaluch/QuickSlate/blob/main/LICENSE";
 
-    @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
+  @Override
+  protected void onCreate(Bundle savedInstanceState) {
+    super.onCreate(savedInstanceState);
 
-        DynamicColors.applyToActivityIfAvailable(this);
-        WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
+    DynamicColors.applyToActivityIfAvailable(this);
+    WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
 
-        setContentView(R.layout.activity_settings);
+    setContentView(R.layout.activity_settings);
 
-        updateSystemBars();
-        applyInsets();
+    updateSystemBars();
+    applyToolbarColor();
+    applyInsets();
 
-        MaterialToolbar toolbar =
-                findViewById(R.id.settings_toolbar);
+    MaterialToolbar toolbar = findViewById(R.id.settings_toolbar);
 
-        toolbar.setNavigationOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                finish();
-            }
-        });
+    toolbar.setNavigationOnClickListener(new View.OnClickListener() {
+      @Override
+      public void onClick(View view) {
+        finish();
+      }
+    });
 
-        TextView versionValue = findViewById(R.id.version_value);
-        versionValue.setText(versionName());
+    TextView versionValue = findViewById(R.id.version_value);
+    versionValue.setText(versionName());
 
-        bindHaptics();
-        bindClicks();
-    }
+    bindHaptics();
+    bindClicks();
+  }
 
-    private void bindClicks() {
+  private void bindClicks() {
 
-        PressBounce.attach(findViewById(R.id.row_source_code), new Runnable() {
-            @Override
-            public void run() {
-                openLink(SOURCE_CODE_URL);
-            }
-        });
+    PressBounce.attach(findViewById(R.id.row_source_code), new Runnable() {
+      @Override
+      public void run() {
+        openLink(SOURCE_CODE_URL);
+      }
+    });
 
-        PressBounce.attach(findViewById(R.id.row_licenses), new Runnable() {
-            @Override
-            public void run() {
-                openLink(LICENSE_URL);
-            }
-        });
+    PressBounce.attach(findViewById(R.id.row_licenses), new Runnable() {
+      @Override
+      public void run() {
+        openLink(LICENSE_URL);
+      }
+    });
 
-        PressBounce.attach(findViewById(R.id.row_privacy), new Runnable() {
-            @Override
-            public void run() {
-                PrivacyPolicyDialog.show(SettingsActivity.this);
-            }
-        });
+    PressBounce.attach(findViewById(R.id.row_privacy), new Runnable() {
+      @Override
+      public void run() {
+        PrivacyPolicyDialog.show(SettingsActivity.this);
+      }
+    });
 
-        PressBounce.attach(findViewById(R.id.row_version), null);
+    PressBounce.attach(findViewById(R.id.row_version), null);
 
-        findViewById(R.id.btn_github).setOnClickListener(
-                new View.OnClickListener() {
-                    @Override
-                    public void onClick(View view) {
-                        openLink(SOURCE_CODE_URL);
-                    }
-                });
-    }
+    findViewById(R.id.btn_github).setOnClickListener(new View.OnClickListener() {
+      @Override
+      public void onClick(View view) {
+        openLink(SOURCE_CODE_URL);
+      }
+    });
+  }
 
-    private void bindHaptics() {
+  private void bindHaptics() {
 
-        final MaterialSwitch toggle =
-                findViewById(R.id.switch_haptics);
+    final MaterialSwitch toggle = findViewById(R.id.switch_haptics);
 
-        final MaterialButtonToggleGroup group =
-                findViewById(R.id.group_strength);
+    final MaterialButtonToggleGroup group = findViewById(R.id.group_strength);
 
-        boolean enabled = Haptics.isEnabled(this);
+    boolean enabled = Haptics.isEnabled(this);
 
-        toggle.setChecked(enabled);
-        group.check(buttonForLevel(Haptics.getLevel(this)));
+    toggle.setChecked(enabled);
+    group.check(buttonForLevel(Haptics.getLevel(this)));
 
-        setStrengthEnabled(group, enabled);
+    setStrengthEnabled(group, enabled);
 
-        toggle.setOnCheckedChangeListener(
-                new CompoundButton.OnCheckedChangeListener() {
-                    @Override
-                    public void onCheckedChanged(
-                            CompoundButton button,
-                            boolean checked) {
+    toggle.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+      @Override
+      public void onCheckedChanged(CompoundButton button, boolean checked) {
 
-                        Haptics.setEnabled(
-                                SettingsActivity.this, checked);
+        Haptics.setEnabled(SettingsActivity.this, checked);
 
-                        setStrengthEnabled(group, checked);
+        setStrengthEnabled(group, checked);
 
-                        if (checked) {
-                            Haptics.preview(
-                                    button,
-                                    Haptics.getLevel(SettingsActivity.this));
-                        }
-                    }
-                });
-
-        // The whole row toggles the switch.
-        PressBounce.attach(findViewById(R.id.row_haptics), new Runnable() {
-            @Override
-            public void run() {
-                toggle.toggle();
-            }
-        });
-
-        group.addOnButtonCheckedListener(
-                new MaterialButtonToggleGroup.OnButtonCheckedListener() {
-                    @Override
-                    public void onButtonChecked(
-                            MaterialButtonToggleGroup g,
-                            int checkedId,
-                            boolean isChecked) {
-
-                        if (!isChecked) {
-                            return;
-                        }
-
-                        int level = levelForButton(checkedId);
-
-                        Haptics.setLevel(
-                                SettingsActivity.this, level);
-
-                        Haptics.preview(g, level);
-                    }
-                });
-    }
-
-    private void setStrengthEnabled(
-            MaterialButtonToggleGroup group,
-            boolean enabled) {
-
-        group.setEnabled(enabled);
-
-        for (int i = 0; i < group.getChildCount(); i++) {
-            group.getChildAt(i).setEnabled(enabled);
+        if (checked) {
+          Haptics.preview(button, Haptics.getLevel(SettingsActivity.this));
         }
-    }
+      }
+    });
 
-    private int buttonForLevel(int level) {
+    // The whole row toggles the switch.
+    PressBounce.attach(findViewById(R.id.row_haptics), new Runnable() {
+      @Override
+      public void run() {
+        toggle.toggle();
+      }
+    });
 
-        switch (level) {
-            case Haptics.LIGHT:
-                return R.id.btn_light;
+    group.addOnButtonCheckedListener(new MaterialButtonToggleGroup.OnButtonCheckedListener() {
+      @Override
+      public void onButtonChecked(MaterialButtonToggleGroup g, int checkedId, boolean isChecked) {
 
-            case Haptics.HEAVY:
-                return R.id.btn_heavy;
-
-            default:
-                return R.id.btn_medium;
-        }
-    }
-
-    private int levelForButton(int buttonId) {
-
-        if (buttonId == R.id.btn_light) {
-            return Haptics.LIGHT;
+        if (!isChecked) {
+          return;
         }
 
-        if (buttonId == R.id.btn_heavy) {
-            return Haptics.HEAVY;
-        }
+        int level = levelForButton(checkedId);
 
-        return Haptics.MEDIUM;
+        Haptics.setLevel(SettingsActivity.this, level);
+
+        Haptics.preview(g, level);
+      }
+    });
+  }
+
+  private void setStrengthEnabled(MaterialButtonToggleGroup group, boolean enabled) {
+
+    group.setEnabled(enabled);
+
+    for (int i = 0; i < group.getChildCount(); i++) {
+      group.getChildAt(i).setEnabled(enabled);
+    }
+  }
+
+  private int buttonForLevel(int level) {
+
+    switch (level) {
+      case Haptics.LIGHT:
+        return R.id.btn_light;
+
+      case Haptics.HEAVY:
+        return R.id.btn_heavy;
+
+      default:
+        return R.id.btn_medium;
+    }
+  }
+
+  private int levelForButton(int buttonId) {
+
+    if (buttonId == R.id.btn_light) {
+      return Haptics.LIGHT;
     }
 
-    private void openLink(String url) {
-
-        try {
-            Intent intent = new Intent(
-                    Intent.ACTION_VIEW,
-                    Uri.parse(url));
-
-            startActivity(intent);
-
-        } catch (ActivityNotFoundException exception) {
-
-            Toast.makeText(
-                    this,
-                    R.string.link_unavailable,
-                    Toast.LENGTH_SHORT
-            ).show();
-
-        } catch (SecurityException exception) {
-
-            Toast.makeText(
-                    this,
-                    R.string.link_unavailable,
-                    Toast.LENGTH_SHORT
-            ).show();
-        }
+    if (buttonId == R.id.btn_heavy) {
+      return Haptics.HEAVY;
     }
 
-    @SuppressWarnings("deprecation")
-    private String versionName() {
+    return Haptics.MEDIUM;
+  }
 
-        try {
-            PackageInfo info;
+  private void openLink(String url) {
 
-            if (Build.VERSION.SDK_INT >= 33) {
-                info = getPackageManager().getPackageInfo(
-                        getPackageName(),
-                        PackageManager.PackageInfoFlags.of(0));
-            } else {
-                info = getPackageManager().getPackageInfo(
-                        getPackageName(), 0);
-            }
+    try {
+      Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
 
-            return info.versionName != null
-                    ? info.versionName
-                    : "1.0";
+      startActivity(intent);
 
-        } catch (PackageManager.NameNotFoundException exception) {
-            return "1.0";
-        }
+    } catch (ActivityNotFoundException exception) {
+
+      Toast.makeText(this, R.string.link_unavailable, Toast.LENGTH_SHORT).show();
+
+    } catch (SecurityException exception) {
+
+      Toast.makeText(this, R.string.link_unavailable, Toast.LENGTH_SHORT).show();
     }
+  }
 
-    // Top inset is handled by AppBarLayout (fitsSystemWindows).
+  @SuppressWarnings("deprecation")
+  private String versionName() {
+
+    try {
+      PackageInfo info;
+
+      if (Build.VERSION.SDK_INT >= 33) {
+        info = getPackageManager().getPackageInfo(getPackageName(),
+            PackageManager.PackageInfoFlags.of(0));
+      } else {
+        info = getPackageManager().getPackageInfo(getPackageName(), 0);
+      }
+
+      return info.versionName != null ? info.versionName : "1.0";
+
+    } catch (PackageManager.NameNotFoundException exception) {
+      return "1.0";
+    }
+  }
+
+  // Top inset is handled by AppBarLayout (fitsSystemWindows).
     private void applyInsets() {
+    final View scroll = findViewById(R.id.settings_scroll);
 
-        View scroll = findViewById(R.id.settings_scroll);
+    ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.settings_root),
+        new OnApplyWindowInsetsListener() {
+          @Override
+          public WindowInsetsCompat onApplyWindowInsets(View view, WindowInsetsCompat insets) {
+            Insets bars = insets.getInsets(
+                WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
 
-        ViewCompat.setOnApplyWindowInsetsListener(
-                scroll,
-                new OnApplyWindowInsetsListener() {
-                    @Override
-                    public WindowInsetsCompat onApplyWindowInsets(
-                            View view,
-                            WindowInsetsCompat insets) {
+            scroll.setPadding(bars.left, 0, bars.right, bars.bottom);
+            return insets;
+          }
+        });
 
-                        Insets bars = insets.getInsets(
-                                WindowInsetsCompat.Type.systemBars()
-                                        | WindowInsetsCompat.Type.displayCutout());
+    ViewCompat.requestApplyInsets(findViewById(R.id.settings_root));
+  }
+  
+      // Same formula as MaterialToolbarScrollHelper: colorPrimary blended into
+    // colorSurface at 3dp tonal elevation.
+    private void applyToolbarColor() {
+        int surface = MaterialColors.getColor(this, R.attr.colorSurface, Color.WHITE);
+        int primary = MaterialColors.getColor(this, R.attr.colorPrimary, Color.BLACK);
 
-                        view.setPadding(
-                                bars.left,
-                                0,
-                                bars.right,
-                                bars.bottom);
+        float elevationDp = 3f;
+        float alpha = ((4.5f * (float) Math.log(elevationDp + 1f)) + 2f) / 100f;
+        float inverse = 1f - alpha;
 
-                        return insets;
-                    }
-                });
+        float red = Color.red(primary) * alpha + Color.red(surface) * inverse;
+        float green = Color.green(primary) * alpha + Color.green(surface) * inverse;
+        float blue = Color.blue(primary) * alpha + Color.blue(surface) * inverse;
 
-        ViewCompat.requestApplyInsets(scroll);
+        int lifted = Color.rgb(
+                Math.max(0, Math.min(255, (int) (red + 0.5f))),
+                Math.max(0, Math.min(255, (int) (green + 0.5f))),
+                Math.max(0, Math.min(255, (int) (blue + 0.5f)))) | 0xFF000000;
+
+            AppBarLayout appBar = findViewById(R.id.app_bar);
+    appBar.setLiftOnScrollColor(ColorStateList.valueOf(lifted));
+
+    // Hide the Material 3 scrim so only the lift color animates.
+    CollapsingToolbarLayout collapsing = findViewById(R.id.collapsing_toolbar);
+    collapsing.setContentScrimColor(Color.TRANSPARENT);
+    collapsing.setStatusBarScrimColor(Color.TRANSPARENT);
     }
 
-    private void updateSystemBars() {
+  private void updateSystemBars() {
 
-        Window window = getWindow();
+    Window window = getWindow();
 
-        int surfaceColor = MaterialColors.getColor(
-                this,
-                com.google.android.material.R.attr.colorSurface,
-                Color.WHITE);
+    int surfaceColor = MaterialColors.getColor(this,
+        com.google.android.material.R.attr.colorSurface, Color.WHITE);
 
-        boolean isLightSurface =
-                MaterialColors.isColorLight(surfaceColor);
+    boolean isLightSurface = MaterialColors.isColorLight(surfaceColor);
 
-        if (Build.VERSION.SDK_INT < 35) {
-            window.setStatusBarColor(Color.TRANSPARENT);
-            window.setNavigationBarColor(Color.TRANSPARENT);
-        }
-
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            window.setStatusBarContrastEnforced(false);
-            window.setNavigationBarContrastEnforced(false);
-        }
-
-        WindowInsetsControllerCompat controller =
-                WindowCompat.getInsetsController(
-                        window,
-                        window.getDecorView());
-
-        controller.setAppearanceLightStatusBars(isLightSurface);
-        controller.setAppearanceLightNavigationBars(isLightSurface);
+    if (Build.VERSION.SDK_INT < 35) {
+      window.setStatusBarColor(Color.TRANSPARENT);
+      window.setNavigationBarColor(Color.TRANSPARENT);
     }
+
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+      window.setStatusBarContrastEnforced(false);
+      window.setNavigationBarContrastEnforced(false);
+    }
+
+    WindowInsetsControllerCompat controller = WindowCompat.getInsetsController(window,
+        window.getDecorView());
+
+    controller.setAppearanceLightStatusBars(isLightSurface);
+    controller.setAppearanceLightNavigationBars(isLightSurface);
+  }
 }

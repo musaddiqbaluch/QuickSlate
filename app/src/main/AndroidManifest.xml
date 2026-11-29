@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.musaddiqbaluch.quickslate">
-    
-        <uses-permission android:name="android.permission.VIBRATE" />
+
+    <uses-permission android:name="android.permission.VIBRATE" />
 
     <application
         android:allowBackup="true"
@@ -26,6 +26,13 @@
             android:name=".SettingsActivity"
             android:exported="false"
             android:parentActivityName=".MainActivity" />
+        
+                        <activity
+            android:name=".KeyboardPickerActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:taskAffinity=""
+            android:theme="@style/Theme.QuickSlate.Invisible" />
 
         <!-- Accessibility -->
         <service
@@ -189,6 +196,149 @@
             android:exported="true"
             android:icon="@drawable/ic_storage"
             android:label="@string/qs_storage"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <!-- VPN settings -->
+        <service
+            android:name=".QuickSettingsTiles$VpnTile"
+            android:exported="true"
+            android:icon="@drawable/ic_vpn_key"
+            android:label="@string/qs_vpn"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <!-- Privacy & security -->
+        <service
+            android:name=".QuickSettingsTiles$PrivacySecurityTile"
+            android:exported="true"
+            android:icon="@drawable/ic_lock"
+            android:label="@string/qs_privacy_security"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <!-- Sound & vibration -->
+        <service
+            android:name=".QuickSettingsTiles$SoundVibrationTile"
+            android:exported="true"
+            android:icon="@drawable/ic_mobile_sound"
+            android:label="@string/qs_sound_vibration"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <!-- Data usage -->
+        <service
+            android:name=".QuickSettingsTiles$DataUsageTile"
+            android:exported="true"
+            android:icon="@drawable/ic_data_usage"
+            android:label="@string/qs_data_usage"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <!-- Alarms & reminders -->
+        <service
+            android:name=".QuickSettingsTiles$AlarmsRemindersTile"
+            android:exported="true"
+            android:icon="@drawable/ic_alarm"
+            android:label="@string/qs_alarms_reminders"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+        
+                <!-- Keyboard -->
+        <service
+            android:name=".QuickSettingsTiles$KeyboardTile"
+            android:exported="true"
+            android:icon="@drawable/ic_keyboard_switch"
+            android:label="@string/qs_keyboard"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <!-- Date & time -->
+        <service
+            android:name=".QuickSettingsTiles$DateTimeTile"
+            android:exported="true"
+            android:icon="@drawable/ic_schedule"
+            android:label="@string/qs_date_time"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <!-- Language -->
+        <service
+            android:name=".QuickSettingsTiles$LanguageTile"
+            android:exported="true"
+            android:icon="@drawable/ic_language"
+            android:label="@string/qs_language"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <!-- Open by default -->
+        <service
+            android:name=".QuickSettingsTiles$OpenByDefaultTile"
+            android:exported="true"
+            android:icon="@drawable/ic_open_in_new"
+            android:label="@string/qs_open_by_default"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <!-- Contactless payments -->
+        <service
+            android:name=".QuickSettingsTiles$ContactlessPaymentsTile"
+            android:exported="true"
+            android:icon="@drawable/ic_contactless"
+            android:label="@string/qs_contactless_payments"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <!-- Accounts -->
+        <service
+            android:name=".QuickSettingsTiles$AccountsTile"
+            android:exported="true"
+            android:icon="@drawable/ic_account_circle"
+            android:label="@string/qs_accounts"
             android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
 
             <intent-filter>

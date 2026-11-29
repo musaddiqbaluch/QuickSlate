@@ -1,17 +1,26 @@
-
 package com.musaddiqbaluch.quickslate;
 
+import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.media.AudioAttributes;
 import android.os.Build;
-import android.os.Handler;
-import android.os.Looper;
+import android.os.VibrationAttributes;
 import android.os.VibrationEffect;
 import android.os.Vibrator;
 import android.os.VibratorManager;
+import android.provider.Settings;
 import android.view.HapticFeedbackConstants;
 import android.view.View;
 
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+
+/**
+ * Universal Haptics Engine calibrated with realistic motor inertia thresholds
+ * so that Light, Medium, and Heavy produce distinct, tactile sensations
+ * on both ERM (rotating mass) and LRA (linear actuator) hardware.
+ */
 public final class Haptics {
 
     public static final int LIGHT = 0;
@@ -22,422 +31,215 @@ public final class Haptics {
     private static final String KEY_ENABLED = "haptics_enabled";
     private static final String KEY_LEVEL = "haptics_level";
 
-    private static final long MEDIUM_GAP_MS = 32L;
-    private static final long HEAVY_GAP_MS = 30L;
+    // Durations tuned above motor stall thresholds:
+    // - Light (35ms): Overcomes motor inertia for an instant, crisp tap.
+    // - Medium (65ms): Solid tactile response for primary interactions.
+    // - Heavy (115ms): Sustained stroke with unmistakable weight and feedback.
+    private static final long DURATION_LIGHT = 35L;
+    private static final long DURATION_MEDIUM = 65L;
+    private static final long DURATION_HEAVY = 115L;
 
-    // Android 8-9 amplitude values.
-    private static final int[] AMPLITUDE = {
-        64, 140, 255
-    };
+    // Amplitudes kept well above the motor stall voltage
+    private static final int AMPLITUDE_LIGHT = 160;
+    private static final int AMPLITUDE_MEDIUM = 210;
+    private static final int AMPLITUDE_HEAVY = 255;
 
-    private static final long[] DURATION_MS = {
-        20L, 22L, 24L
-    };
+    // Heavy pulse pattern (for devices without amplitude control)
+    private static final long[] HEAVY_PATTERN = {0L, 50L, 40L, 65L};
 
-    // Android 8-9 and older fallback patterns.
-    private static final long[] LIGHT_PATTERN = {
-        0L, 20L
-    };
-
-    private static final long[] MEDIUM_PATTERN = {
-        0L, 20L,
-        45L, 20L
-    };
-
-    private static final long[] HEAVY_PATTERN = {
-        0L, 22L,
-        45L, 22L,
-        45L, 22L
-    };
-
-    private static final Handler MAIN_HANDLER =
-            new Handler(Looper.getMainLooper());
-
-    private static Runnable pendingModernPulse;
-
-    private Haptics() {
-    }
+    private Haptics() {}
 
     // ------------------------------------------------------------
     // Preferences
     // ------------------------------------------------------------
 
-    private static SharedPreferences prefs(Context context) {
+    private static SharedPreferences prefs(@NonNull Context context) {
         return context.getApplicationContext()
-                .getSharedPreferences(
-                        PREFS,
-                        Context.MODE_PRIVATE
-                );
+                .getSharedPreferences(PREFS, Context.MODE_PRIVATE);
     }
 
-    public static boolean isEnabled(Context context) {
-        return prefs(context).getBoolean(
-                KEY_ENABLED,
-                false
-        );
+    public static boolean isEnabled(@NonNull Context context) {
+        return prefs(context).getBoolean(KEY_ENABLED, false);
     }
 
-    public static void setEnabled(
-            Context context,
-            boolean enabled) {
-
-        prefs(context).edit()
-                .putBoolean(KEY_ENABLED, enabled)
-                .apply();
+    public static void setEnabled(@NonNull Context context, boolean enabled) {
+        prefs(context).edit().putBoolean(KEY_ENABLED, enabled).apply();
     }
 
-    public static int getLevel(Context context) {
-        return normalizeLevel(
-                prefs(context).getInt(
-                        KEY_LEVEL,
-                        MEDIUM
-                )
-        );
+    public static int getLevel(@NonNull Context context) {
+        return normalizeLevel(prefs(context).getInt(KEY_LEVEL, MEDIUM));
     }
 
-    public static void setLevel(
-            Context context,
-            int level) {
-
-        prefs(context).edit()
-                .putInt(
-                        KEY_LEVEL,
-                        normalizeLevel(level)
-                )
-                .apply();
+    public static void setLevel(@NonNull Context context, int level) {
+        prefs(context).edit().putInt(KEY_LEVEL, normalizeLevel(level)).apply();
     }
 
     private static int normalizeLevel(int level) {
-        if (level < LIGHT || level > HEAVY) {
-            return MEDIUM;
-        }
-
-        return level;
+        return (level < LIGHT || level > HEAVY) ? MEDIUM : level;
     }
 
     // ------------------------------------------------------------
-    // Public methods
+    // Public API
     // ------------------------------------------------------------
 
-    /**
-     * Plays saved haptic strength only when enabled.
-     */
-    public static void tap(final View view) {
-        if (view == null) {
-            return;
-        }
+    public static void tap(@Nullable View view) {
+        if (view == null) return;
 
-        if (!isEnabled(view.getContext())) {
-            return;
+        Context context = view.getContext();
+        if (isEnabled(context) && isSystemTouchFeedbackOn(context)) {
+            play(view, getLevel(context));
         }
-
-        play(view, getLevel(view.getContext()));
     }
 
-    /**
-     * Plays a preview regardless of the enabled preference.
-     */
-    public static void preview(
-            final View view,
-            final int level) {
-
-        if (view == null) {
-            return;
-        }
-
+    public static void preview(@Nullable View view, int level) {
+        if (view == null) return;
         play(view, normalizeLevel(level));
     }
 
-    // ------------------------------------------------------------
-    // Dispatcher
-    // ------------------------------------------------------------
-
-    private static void play(
-            final View view,
-            final int level) {
-
-        if (Build.VERSION.SDK_INT >= 33) {
-
-            runOnMain(new Runnable() {
-                @Override
-                public void run() {
-                    playModern(view, level);
-                }
-            });
-
-        } else {
-
-            playLegacy(
-                    view.getContext(),
-                    view,
-                    level
-            );
+    private static boolean isSystemTouchFeedbackOn(@NonNull Context context) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            return true;
         }
-    }
-
-    // ------------------------------------------------------------
-    // Android 13+
-    // ------------------------------------------------------------
-
-    /**
-     * Uses action-oriented View haptic feedback.
-     *
-     * Different pulse counts distinguish the three settings.
-     * This intentionally respects system haptic settings.
-     */
-    private static void playModern(
-            final View view,
-            final int level) {
-
-        if (!view.isShown()) {
-            return;
-        }
-
-        cancelModernPulses();
-
-        int pulseCount;
-
-        switch (level) {
-            case LIGHT:
-                pulseCount = 1;
-                break;
-
-            case MEDIUM:
-                pulseCount = 2;
-                break;
-
-            case HEAVY:
-                pulseCount = 3;
-                break;
-
-            default:
-                return;
-        }
-
-        // First pulse immediately.
-        performModernPulse(view);
-
-        if (pulseCount == 1) {
-            return;
-        }
-
-        final int totalPulses = pulseCount;
-        final int gap = level == MEDIUM
-                ? (int) MEDIUM_GAP_MS
-                : (int) HEAVY_GAP_MS;
-
-        final class PulseSequence implements Runnable {
-
-            private int completed = 1;
-
-            @Override
-            public void run() {
-
-                if (!view.isShown()) {
-                    pendingModernPulse = null;
-                    return;
-                }
-
-                performModernPulse(view);
-                completed++;
-
-                if (completed < totalPulses) {
-                    MAIN_HANDLER.postDelayed(
-                            this,
-                            gap
-                    );
-                } else {
-                    pendingModernPulse = null;
-                }
-            }
-        }
-
-        Runnable sequence = new PulseSequence();
-
-        pendingModernPulse = sequence;
-
-        MAIN_HANDLER.postDelayed(
-                sequence,
-                gap
-        );
-    }
-
-    private static void performModernPulse(View view) {
         try {
-            view.performHapticFeedback(
-                    HapticFeedbackConstants.CLOCK_TICK
-            );
-        } catch (RuntimeException ignored) {
-            // Do not bypass system haptic settings.
-        }
-    }
-
-    private static void cancelModernPulses() {
-        if (pendingModernPulse != null) {
-            MAIN_HANDLER.removeCallbacks(
-                    pendingModernPulse
-            );
-
-            pendingModernPulse = null;
+            return Settings.System.getInt(
+                    context.getContentResolver(),
+                    Settings.System.HAPTIC_FEEDBACK_ENABLED,
+                    1) != 0;
+        } catch (Exception ignored) {
+            return true;
         }
     }
 
     // ------------------------------------------------------------
-    // Android 10-12 and older
+    // Playback Engine
     // ------------------------------------------------------------
 
-    private static void playLegacy(
-            Context context,
-            View view,
-            int level) {
+    private static void play(@NonNull View view, int level) {
+        Vibrator vibrator = getVibrator(view.getContext());
 
-        Vibrator vibrator = getVibrator(context);
-
-        if (vibrator == null) {
-            return;
-        }
-
-        try {
-            if (!vibrator.hasVibrator()) {
-                return;
-            }
-        } catch (RuntimeException exception) {
+        if (vibrator == null || !vibrator.hasVibrator()) {
+            performViewFallback(view, level);
             return;
         }
 
         try {
             vibrator.cancel();
 
-            // Android 10-12: predefined effects.
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-
-                int effectId;
-
-                switch (level) {
-                    case LIGHT:
-                        effectId = VibrationEffect.EFFECT_TICK;
-                        break;
-
-                    case MEDIUM:
-                        effectId = VibrationEffect.EFFECT_CLICK;
-                        break;
-
-                    case HEAVY:
-                        effectId =
-                                VibrationEffect.EFFECT_HEAVY_CLICK;
-                        break;
-
-                    default:
-                        return;
-                }
-
-                vibrator.vibrate(
-                        VibrationEffect.createPredefined(effectId)
-                );
-
-                return;
-            }
-
-            // Android 8-9.
+            // On Android 8.0+ build calibrated VibrationEffect
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-
-                if (vibrator.hasAmplitudeControl()) {
-
-                    vibrator.vibrate(
-                            VibrationEffect.createOneShot(
-                                    DURATION_MS[level],
-                                    AMPLITUDE[level]
-                            )
-                    );
-
-                } else {
-
-                    vibrator.vibrate(
-                            VibrationEffect.createWaveform(
-                                    getPattern(level),
-                                    -1
-                            )
-                    );
+                VibrationEffect effect = createCalibratedEffect(vibrator, level);
+                if (effect != null) {
+                    executeVibration(vibrator, effect);
+                    return;
                 }
-
-                return;
             }
 
-            // Android 7 and older.
-            vibrator.vibrate(
-                    getPattern(level),
-                    -1
-            );
+            // Android 7.1 and below
+            executeLegacy(vibrator, level);
 
-        } catch (RuntimeException exception) {
-
-            // Older devices may still support View feedback.
-            try {
-                view.performHapticFeedback(
-                        HapticFeedbackConstants.VIRTUAL_KEY
-                );
-            } catch (RuntimeException ignored) {
-            }
+        } catch (Exception e) {
+            performViewFallback(view, level);
         }
     }
 
-    // ------------------------------------------------------------
-    // Legacy pattern selector
-    // ------------------------------------------------------------
+    @Nullable
+    private static VibrationEffect createCalibratedEffect(@NonNull Vibrator vibrator, int level) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return null;
 
-    private static long[] getPattern(int level) {
+        boolean hasAmplitude = vibrator.hasAmplitudeControl();
 
         switch (level) {
             case LIGHT:
-                return LIGHT_PATTERN;
-
-            case MEDIUM:
-                return MEDIUM_PATTERN;
+                return hasAmplitude
+                        ? VibrationEffect.createOneShot(DURATION_LIGHT, AMPLITUDE_LIGHT)
+                        : VibrationEffect.createOneShot(DURATION_LIGHT, VibrationEffect.DEFAULT_AMPLITUDE);
 
             case HEAVY:
-                return HEAVY_PATTERN;
+                if (hasAmplitude) {
+                    return VibrationEffect.createOneShot(DURATION_HEAVY, AMPLITUDE_HEAVY);
+                } else {
+                    // Double-hit stroke creates clear heavy physical contrast
+                    return VibrationEffect.createWaveform(HEAVY_PATTERN, -1);
+                }
 
+            case MEDIUM:
             default:
-                return LIGHT_PATTERN;
+                return hasAmplitude
+                        ? VibrationEffect.createOneShot(DURATION_MEDIUM, AMPLITUDE_MEDIUM)
+                        : VibrationEffect.createOneShot(DURATION_MEDIUM, VibrationEffect.DEFAULT_AMPLITUDE);
         }
     }
 
-    // ------------------------------------------------------------
-    // Vibrator service
-    // ------------------------------------------------------------
+    @SuppressLint("MissingPermission")
+    private static void executeVibration(@NonNull Vibrator vibrator, @NonNull VibrationEffect effect) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            VibrationAttributes attrs = new VibrationAttributes.Builder()
+                    .setUsage(VibrationAttributes.USAGE_TOUCH)
+                    .build();
+            vibrator.vibrate(effect, attrs);
+        } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            AudioAttributes attrs = new AudioAttributes.Builder()
+                    .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                    .setUsage(AudioAttributes.USAGE_ASSISTANCE_SONIFICATION)
+                    .build();
+            vibrator.vibrate(effect, attrs);
+        }
+    }
 
     @SuppressWarnings("deprecation")
-    private static Vibrator getVibrator(Context context) {
-
-        Context app = context.getApplicationContext();
-
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-
-            VibratorManager manager =
-                    (VibratorManager) app.getSystemService(
-                            Context.VIBRATOR_MANAGER_SERVICE
-                    );
-
-            return manager != null
-                    ? manager.getDefaultVibrator()
-                    : null;
+    @SuppressLint("MissingPermission")
+    private static void executeLegacy(@NonNull Vibrator vibrator, int level) {
+        switch (level) {
+            case LIGHT:
+                vibrator.vibrate(DURATION_LIGHT);
+                break;
+            case HEAVY:
+                vibrator.vibrate(HEAVY_PATTERN, -1);
+                break;
+            case MEDIUM:
+            default:
+                vibrator.vibrate(DURATION_MEDIUM);
+                break;
         }
-
-        return (Vibrator) app.getSystemService(
-                Context.VIBRATOR_SERVICE
-        );
     }
 
     // ------------------------------------------------------------
-    // Main thread helper
+    // View Fallback
     // ------------------------------------------------------------
 
-    private static void runOnMain(Runnable runnable) {
-
-        if (Looper.myLooper() == Looper.getMainLooper()) {
-            runnable.run();
-        } else {
-            MAIN_HANDLER.post(runnable);
+    private static void performViewFallback(@NonNull View view, int level) {
+        int constant;
+        switch (level) {
+            case LIGHT:
+                constant = HapticFeedbackConstants.KEYBOARD_TAP;
+                break;
+            case HEAVY:
+                constant = HapticFeedbackConstants.LONG_PRESS;
+                break;
+            case MEDIUM:
+            default:
+                constant = HapticFeedbackConstants.VIRTUAL_KEY;
+                break;
         }
+
+        try {
+            view.performHapticFeedback(constant,
+                    HapticFeedbackConstants.FLAG_IGNORE_VIEW_SETTING | HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING);
+        } catch (Exception ignored) {}
+    }
+
+    // ------------------------------------------------------------
+    // System Service
+    // ------------------------------------------------------------
+
+    @Nullable
+    @SuppressWarnings("deprecation")
+    private static Vibrator getVibrator(@NonNull Context context) {
+        Context app = context.getApplicationContext();
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            VibratorManager manager = (VibratorManager) app.getSystemService(Context.VIBRATOR_MANAGER_SERVICE);
+            return manager != null ? manager.getDefaultVibrator() : null;
+        }
+        return (Vibrator) app.getSystemService(Context.VIBRATOR_SERVICE);
     }
 }

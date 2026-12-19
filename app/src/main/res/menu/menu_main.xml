@@ -3,6 +3,12 @@
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <item
+        android:id="@+id/action_shizuku"
+        android:title="@string/shizuku_action_title"
+        app:actionLayout="@layout/action_shizuku"
+        app:showAsAction="always" />
+
+    <item
         android:id="@+id/action_settings"
         android:icon="@drawable/ic_settings_heart"
         android:title="@string/action_settings"

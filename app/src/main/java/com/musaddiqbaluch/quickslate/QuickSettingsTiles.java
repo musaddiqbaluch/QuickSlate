@@ -426,7 +426,7 @@ public final class QuickSettingsTiles {
 
         @Override
         protected int getIconResource() {
-            return R.drawable.ic_alarm;
+            return R.drawable.ic_alarm_settings;
         }
     }
 

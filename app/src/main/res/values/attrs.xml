@@ -1,0 +1,43 @@
+<resources>
+    <declare-styleable name="ShapeTileView">
+        <attr name="tileShape" format="enum">
+            <enum name="circle" value="0" />
+            <enum name="square" value="1" />
+            <enum name="slanted" value="2" />
+            <enum name="arch" value="3" />
+            <enum name="fan" value="4" />
+            <enum name="arrow" value="5" />
+            <enum name="semiCircle" value="6" />
+            <enum name="oval" value="7" />
+            <enum name="pill" value="8" />
+            <enum name="triangle" value="9" />
+            <enum name="diamond" value="10" />
+            <enum name="clamShell" value="11" />
+            <enum name="pentagon" value="12" />
+            <enum name="gem" value="13" />
+            <enum name="hexagon" value="14" />
+            <enum name="sunny" value="15" />
+            <enum name="verySunny" value="16" />
+            <enum name="cookie4Sided" value="17" />
+            <enum name="cookie6Sided" value="18" />
+            <enum name="cookie7Sided" value="19" />
+            <enum name="cookie9Sided" value="20" />
+            <enum name="cookie12Sided" value="21" />
+            <enum name="ghostish" value="22" />
+            <enum name="clover4Leaf" value="23" />
+            <enum name="clover8Leaf" value="24" />
+            <enum name="burst" value="25" />
+            <enum name="softBurst" value="26" />
+            <enum name="boom" value="27" />
+            <enum name="softBoom" value="28" />
+            <enum name="flower" value="29" />
+            <enum name="puffy" value="30" />
+            <enum name="puffyDiamond" value="31" />
+            <enum name="pixelCircle" value="32" />
+            <enum name="pixelTriangle" value="33" />
+            <enum name="bun" value="34" />
+            <enum name="heart" value="35" />
+        </attr>
+        <attr name="tileShapeColor" format="color" />
+    </declare-styleable>
+</resources>

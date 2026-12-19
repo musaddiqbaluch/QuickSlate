@@ -1,26 +1,28 @@
-<?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"
     android:height="24dp"
     android:viewportWidth="24"
     android:viewportHeight="24">
+    <!-- Matched to reference padlock bounds, centered -->
+    <group
+        android:pivotX="12"
+        android:pivotY="12"
+        android:scaleX="0.88"
+        android:scaleY="0.88">
+        <!-- Back keyboard (open where the front one covers it) -->
+        <path
+            android:strokeColor="#000000"
+            android:strokeWidth="2"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M5.5,13 H5 a2,2 0 0 1 -2,-2 V6 a2,2 0 0 1 2,-2 H14 a2,2 0 0 1 2,2 V8.5 M6.5,7.5 h0.01 M10,7.5 h0.01 M13.5,7.5 h0.01" />
 
-    <!-- Back keyboard (open where the front one covers it) -->
-    <path
-        android:strokeColor="#000000"
-        android:strokeWidth="2"
-        android:strokeLineCap="round"
-        android:strokeLineJoin="round"
-        android:pathData="M5.5,13H5a2,2 0 0 1 -2,-2V6a2,2 0 0 1 2,-2H14a2,2 0 0 1 2,2V8.5
-                          M6.5,7.5h0.01 M10,7.5h0.01 M13.5,7.5h0.01" />
-
-    <!-- Front keyboard -->
-    <path
-        android:strokeColor="#000000"
-        android:strokeWidth="2"
-        android:strokeLineCap="round"
-        android:strokeLineJoin="round"
-        android:pathData="M10,11H19a2,2 0 0 1 2,2V18a2,2 0 0 1 -2,2H10a2,2 0 0 1 -2,-2V13a2,2 0 0 1 2,-2z
-                          M11.5,14.5h0.01 M14.5,14.5h0.01 M17.5,14.5h0.01
-                          M11.5,17.5H17.5" />
+        <!-- Front keyboard -->
+        <path
+            android:strokeColor="#000000"
+            android:strokeWidth="2"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M10,11 H19 a2,2 0 0 1 2,2 V18 a2,2 0 0 1 -2,2 H10 a2,2 0 0 1 -2,-2 V13 a2,2 0 0 1 2,-2 z M11.5,14.5 h0.01 M14.5,14.5 h0.01 M17.5,14.5 h0.01 M11.5,17.5 H17.5" />
+    </group>
 </vector>

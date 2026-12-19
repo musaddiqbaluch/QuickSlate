@@ -44,448 +44,676 @@
         android:scrollbars="none"
         app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
-        <GridLayout
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:columnCount="@integer/grid_columns"
-            android:paddingStart="12dp"
-            android:paddingTop="4dp"
-            android:paddingEnd="12dp"
-            android:paddingBottom="24dp">
+            android:orientation="vertical"
+            android:paddingStart="@dimen/screen_margin"
+            android:paddingTop="@dimen/tile_list_padding_top"
+            android:paddingEnd="@dimen/screen_margin"
+            android:paddingBottom="@dimen/tile_list_padding_bottom">
+
+            <TextView
+                style="@style/Widget.QuickSlate.TileSectionHeader"
+                android:text="@string/section_normal_tiles" />
 
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/tile_accessibility"
-                style="@style/Widget.QuickSlate.Tile"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_columnWeight="1"
-                android:layout_gravity="fill"
-                android:layout_margin="4dp">
-                <LinearLayout style="@style/Widget.QuickSlate.TileContent">
+                style="@style/Widget.QuickSlate.TileRow.First">
+
+                <LinearLayout style="@style/Widget.QuickSlate.TileRowContent">
+
                     <ImageView
-                        style="@style/Widget.QuickSlate.TileIcon"
+                        style="@style/Widget.QuickSlate.TileRowIcon"
                         android:src="@drawable/ic_accessibility" />
-                    <TextView
-                        style="@style/Widget.QuickSlate.TileLabel"
-                        android:text="@string/tile_accessibility" />
+
+                    <LinearLayout style="@style/Widget.QuickSlate.TileRowText">
+
+                        <TextView
+                            style="@style/Widget.QuickSlate.TileRowTitle"
+                            android:text="@string/tile_accessibility" />
+
+                        <TextView
+                            style="@style/Widget.QuickSlate.TileRowDescription"
+                            android:text="@string/tile_desc_accessibility" />
+
+                    </LinearLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/tile_apps"
-                style="@style/Widget.QuickSlate.Tile"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_columnWeight="1"
-                android:layout_gravity="fill"
-                android:layout_margin="4dp">
-                <LinearLayout style="@style/Widget.QuickSlate.TileContent">
+                style="@style/Widget.QuickSlate.TileRow.Middle">
+
+                <LinearLayout style="@style/Widget.QuickSlate.TileRowContent">
+
                     <ImageView
-                        style="@style/Widget.QuickSlate.TileIcon"
+                        style="@style/Widget.QuickSlate.TileRowIcon"
                         android:src="@drawable/ic_apps" />
-                    <TextView
-                        style="@style/Widget.QuickSlate.TileLabel"
-                        android:text="@string/tile_apps" />
+
+                    <LinearLayout style="@style/Widget.QuickSlate.TileRowText">
+
+                        <TextView
+                            style="@style/Widget.QuickSlate.TileRowTitle"
+                            android:text="@string/tile_apps" />
+
+                        <TextView
+                            style="@style/Widget.QuickSlate.TileRowDescription"
+                            android:text="@string/tile_desc_apps" />
+
+                    </LinearLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/tile_default_assistant"
-                style="@style/Widget.QuickSlate.Tile"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_columnWeight="1"
-                android:layout_gravity="fill"
-                android:layout_margin="4dp">
-                <LinearLayout style="@style/Widget.QuickSlate.TileContent">
+                style="@style/Widget.QuickSlate.TileRow.Middle">
+
+                <LinearLayout style="@style/Widget.QuickSlate.TileRowContent">
+
                     <ImageView
-                        style="@style/Widget.QuickSlate.TileIcon"
+                        style="@style/Widget.QuickSlate.TileRowIcon"
                         android:src="@drawable/ic_assistant" />
-                    <TextView
-                        style="@style/Widget.QuickSlate.TileLabel"
-                        android:text="@string/tile_default_assistant" />
+
+                    <LinearLayout style="@style/Widget.QuickSlate.TileRowText">
+
+                        <TextView
+                            style="@style/Widget.QuickSlate.TileRowTitle"
+                            android:text="@string/tile_default_assistant" />
+
+                        <TextView
+                            style="@style/Widget.QuickSlate.TileRowDescription"
+                            android:text="@string/tile_desc_default_assistant" />
+
+                    </LinearLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/tile_battery"
-                style="@style/Widget.QuickSlate.Tile"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_columnWeight="1"
-                android:layout_gravity="fill"
-                android:layout_margin="4dp">
-                <LinearLayout style="@style/Widget.QuickSlate.TileContent">
+                style="@style/Widget.QuickSlate.TileRow.Middle">
+
+                <LinearLayout style="@style/Widget.QuickSlate.TileRowContent">
+
                     <ImageView
-                        style="@style/Widget.QuickSlate.TileIcon"
+                        style="@style/Widget.QuickSlate.TileRowIcon"
                         android:src="@drawable/ic_battery" />
-                    <TextView
-                        style="@style/Widget.QuickSlate.TileLabel"
-                        android:text="@string/tile_battery" />
+
+                    <LinearLayout style="@style/Widget.QuickSlate.TileRowText">
+
+                        <TextView
+                            style="@style/Widget.QuickSlate.TileRowTitle"
+                            android:text="@string/tile_battery" />
+
+                        <TextView
+                            style="@style/Widget.QuickSlate.TileRowDescription"
+                            android:text="@string/tile_desc_battery" />
+
+                    </LinearLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/tile_developer"
-                style="@style/Widget.QuickSlate.Tile"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_columnWeight="1"
-                android:layout_gravity="fill"
-                android:layout_margin="4dp">
-                <LinearLayout style="@style/Widget.QuickSlate.TileContent">
+                style="@style/Widget.QuickSlate.TileRow.Middle">
+
+                <LinearLayout style="@style/Widget.QuickSlate.TileRowContent">
+
                     <ImageView
-                        style="@style/Widget.QuickSlate.TileIcon"
+                        style="@style/Widget.QuickSlate.TileRowIcon"
                         android:src="@drawable/ic_developer_mode" />
-                    <TextView
-                        style="@style/Widget.QuickSlate.TileLabel"
-                        android:text="@string/tile_developer_options" />
+
+                    <LinearLayout style="@style/Widget.QuickSlate.TileRowText">
+
+                        <TextView
+                            style="@style/Widget.QuickSlate.TileRowTitle"
+                            android:text="@string/tile_developer_options" />
+
+                        <TextView
+                            style="@style/Widget.QuickSlate.TileRowDescription"
+                            android:text="@string/tile_desc_developer" />
+
+                    </LinearLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/tile_all_files"
-                style="@style/Widget.QuickSlate.Tile"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_columnWeight="1"
-                android:layout_gravity="fill"
-                android:layout_margin="4dp">
-                <LinearLayout style="@style/Widget.QuickSlate.TileContent">
+                style="@style/Widget.QuickSlate.TileRow.Middle">
+
+                <LinearLayout style="@style/Widget.QuickSlate.TileRowContent">
+
                     <ImageView
-                        style="@style/Widget.QuickSlate.TileIcon"
+                        style="@style/Widget.QuickSlate.TileRowIcon"
                         android:src="@drawable/ic_files" />
-                    <TextView
-                        style="@style/Widget.QuickSlate.TileLabel"
-                        android:text="@string/tile_all_files_access" />
+
+                    <LinearLayout style="@style/Widget.QuickSlate.TileRowText">
+
+                        <TextView
+                            style="@style/Widget.QuickSlate.TileRowTitle"
+                            android:text="@string/tile_all_files_access" />
+
+                        <TextView
+                            style="@style/Widget.QuickSlate.TileRowDescription"
+                            android:text="@string/tile_desc_all_files" />
+
+                    </LinearLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/tile_unknown_apps"
-                style="@style/Widget.QuickSlate.Tile"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_columnWeight="1"
-                android:layout_gravity="fill"
-                android:layout_margin="4dp">
-                <LinearLayout style="@style/Widget.QuickSlate.TileContent">
+                style="@style/Widget.QuickSlate.TileRow.Middle">
+
+                <LinearLayout style="@style/Widget.QuickSlate.TileRowContent">
+
                     <ImageView
-                        style="@style/Widget.QuickSlate.TileIcon"
+                        style="@style/Widget.QuickSlate.TileRowIcon"
                         android:src="@drawable/ic_install_mobile" />
-                    <TextView
-                        style="@style/Widget.QuickSlate.TileLabel"
-                        android:text="@string/tile_install_unknown_apps" />
+
+                    <LinearLayout style="@style/Widget.QuickSlate.TileRowText">
+
+                        <TextView
+                            style="@style/Widget.QuickSlate.TileRowTitle"
+                            android:text="@string/tile_install_unknown_apps" />
+
+                        <TextView
+                            style="@style/Widget.QuickSlate.TileRowDescription"
+                            android:text="@string/tile_desc_unknown_apps" />
+
+                    </LinearLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/tile_notifications"
-                style="@style/Widget.QuickSlate.Tile"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_columnWeight="1"
-                android:layout_gravity="fill"
-                android:layout_margin="4dp">
-                <LinearLayout style="@style/Widget.QuickSlate.TileContent">
+                style="@style/Widget.QuickSlate.TileRow.Middle">
+
+                <LinearLayout style="@style/Widget.QuickSlate.TileRowContent">
+
                     <ImageView
-                        style="@style/Widget.QuickSlate.TileIcon"
+                        style="@style/Widget.QuickSlate.TileRowIcon"
                         android:src="@drawable/ic_notification_settings" />
-                    <TextView
-                        style="@style/Widget.QuickSlate.TileLabel"
-                        android:text="@string/tile_notifications" />
+
+                    <LinearLayout style="@style/Widget.QuickSlate.TileRowText">
+
+                        <TextView
+                            style="@style/Widget.QuickSlate.TileRowTitle"
+                            android:text="@string/tile_notifications" />
+
+                        <TextView
+                            style="@style/Widget.QuickSlate.TileRowDescription"
+                            android:text="@string/tile_desc_notifications" />
+
+                    </LinearLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/tile_usage_access"
-                style="@style/Widget.QuickSlate.Tile"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_columnWeight="1"
-                android:layout_gravity="fill"
-                android:layout_margin="4dp">
-                <LinearLayout style="@style/Widget.QuickSlate.TileContent">
+                style="@style/Widget.QuickSlate.TileRow.Middle">
+
+                <LinearLayout style="@style/Widget.QuickSlate.TileRowContent">
+
                     <ImageView
-                        style="@style/Widget.QuickSlate.TileIcon"
+                        style="@style/Widget.QuickSlate.TileRowIcon"
                         android:src="@drawable/ic_query_stats" />
-                    <TextView
-                        style="@style/Widget.QuickSlate.TileLabel"
-                        android:text="@string/tile_usage_access" />
+
+                    <LinearLayout style="@style/Widget.QuickSlate.TileRowText">
+
+                        <TextView
+                            style="@style/Widget.QuickSlate.TileRowTitle"
+                            android:text="@string/tile_usage_access" />
+
+                        <TextView
+                            style="@style/Widget.QuickSlate.TileRowDescription"
+                            android:text="@string/tile_desc_usage_access" />
+
+                    </LinearLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/tile_default_apps"
-                style="@style/Widget.QuickSlate.Tile"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_columnWeight="1"
-                android:layout_gravity="fill"
-                android:layout_margin="4dp">
-                <LinearLayout style="@style/Widget.QuickSlate.TileContent">
+                style="@style/Widget.QuickSlate.TileRow.Middle">
+
+                <LinearLayout style="@style/Widget.QuickSlate.TileRowContent">
+
                     <ImageView
-                        style="@style/Widget.QuickSlate.TileIcon"
+                        style="@style/Widget.QuickSlate.TileRowIcon"
                         android:src="@drawable/ic_rocket_launch" />
-                    <TextView
-                        style="@style/Widget.QuickSlate.TileLabel"
-                        android:text="@string/tile_default_apps" />
+
+                    <LinearLayout style="@style/Widget.QuickSlate.TileRowText">
+
+                        <TextView
+                            style="@style/Widget.QuickSlate.TileRowTitle"
+                            android:text="@string/tile_default_apps" />
+
+                        <TextView
+                            style="@style/Widget.QuickSlate.TileRowDescription"
+                            android:text="@string/tile_desc_default_apps" />
+
+                    </LinearLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/tile_modify_settings"
-                style="@style/Widget.QuickSlate.Tile"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_columnWeight="1"
-                android:layout_gravity="fill"
-                android:layout_margin="4dp">
-                <LinearLayout style="@style/Widget.QuickSlate.TileContent">
+                style="@style/Widget.QuickSlate.TileRow.Middle">
+
+                <LinearLayout style="@style/Widget.QuickSlate.TileRowContent">
+
                     <ImageView
-                        style="@style/Widget.QuickSlate.TileIcon"
+                        style="@style/Widget.QuickSlate.TileRowIcon"
                         android:src="@drawable/ic_settings_modified" />
-                    <TextView
-                        style="@style/Widget.QuickSlate.TileLabel"
-                        android:text="@string/tile_modify_system_settings" />
+
+                    <LinearLayout style="@style/Widget.QuickSlate.TileRowText">
+
+                        <TextView
+                            style="@style/Widget.QuickSlate.TileRowTitle"
+                            android:text="@string/tile_modify_system_settings" />
+
+                        <TextView
+                            style="@style/Widget.QuickSlate.TileRowDescription"
+                            android:text="@string/tile_desc_modify_settings" />
+
+                    </LinearLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/tile_overlay"
-                style="@style/Widget.QuickSlate.Tile"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_columnWeight="1"
-                android:layout_gravity="fill"
-                android:layout_margin="4dp">
-                <LinearLayout style="@style/Widget.QuickSlate.TileContent">
+                style="@style/Widget.QuickSlate.TileRow.Middle">
+
+                <LinearLayout style="@style/Widget.QuickSlate.TileRowContent">
+
                     <ImageView
-                        style="@style/Widget.QuickSlate.TileIcon"
+                        style="@style/Widget.QuickSlate.TileRowIcon"
                         android:src="@drawable/ic_settings_overlay" />
-                    <TextView
-                        style="@style/Widget.QuickSlate.TileLabel"
-                        android:text="@string/tile_display_over_other_apps" />
+
+                    <LinearLayout style="@style/Widget.QuickSlate.TileRowText">
+
+                        <TextView
+                            style="@style/Widget.QuickSlate.TileRowTitle"
+                            android:text="@string/tile_display_over_other_apps" />
+
+                        <TextView
+                            style="@style/Widget.QuickSlate.TileRowDescription"
+                            android:text="@string/tile_desc_overlay" />
+
+                    </LinearLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/tile_storage"
-                style="@style/Widget.QuickSlate.Tile"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_columnWeight="1"
-                android:layout_gravity="fill"
-                android:layout_margin="4dp">
-                <LinearLayout style="@style/Widget.QuickSlate.TileContent">
+                style="@style/Widget.QuickSlate.TileRow.Middle">
+
+                <LinearLayout style="@style/Widget.QuickSlate.TileRowContent">
+
                     <ImageView
-                        style="@style/Widget.QuickSlate.TileIcon"
+                        style="@style/Widget.QuickSlate.TileRowIcon"
                         android:src="@drawable/ic_storage" />
-                    <TextView
-                        style="@style/Widget.QuickSlate.TileLabel"
-                        android:text="@string/tile_storage" />
+
+                    <LinearLayout style="@style/Widget.QuickSlate.TileRowText">
+
+                        <TextView
+                            style="@style/Widget.QuickSlate.TileRowTitle"
+                            android:text="@string/tile_storage" />
+
+                        <TextView
+                            style="@style/Widget.QuickSlate.TileRowDescription"
+                            android:text="@string/tile_desc_storage" />
+
+                    </LinearLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/tile_vpn"
-                style="@style/Widget.QuickSlate.Tile"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_columnWeight="1"
-                android:layout_gravity="fill"
-                android:layout_margin="4dp">
-                <LinearLayout style="@style/Widget.QuickSlate.TileContent">
+                style="@style/Widget.QuickSlate.TileRow.Middle">
+
+                <LinearLayout style="@style/Widget.QuickSlate.TileRowContent">
+
                     <ImageView
-                        style="@style/Widget.QuickSlate.TileIcon"
+                        style="@style/Widget.QuickSlate.TileRowIcon"
                         android:src="@drawable/ic_vpn_key" />
-                    <TextView
-                        style="@style/Widget.QuickSlate.TileLabel"
-                        android:text="@string/tile_vpn" />
+
+                    <LinearLayout style="@style/Widget.QuickSlate.TileRowText">
+
+                        <TextView
+                            style="@style/Widget.QuickSlate.TileRowTitle"
+                            android:text="@string/tile_vpn" />
+
+                        <TextView
+                            style="@style/Widget.QuickSlate.TileRowDescription"
+                            android:text="@string/tile_desc_vpn" />
+
+                    </LinearLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/tile_privacy_security"
-                style="@style/Widget.QuickSlate.Tile"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_columnWeight="1"
-                android:layout_gravity="fill"
-                android:layout_margin="4dp">
-                <LinearLayout style="@style/Widget.QuickSlate.TileContent">
+                style="@style/Widget.QuickSlate.TileRow.Middle">
+
+                <LinearLayout style="@style/Widget.QuickSlate.TileRowContent">
+
                     <ImageView
-                        style="@style/Widget.QuickSlate.TileIcon"
+                        style="@style/Widget.QuickSlate.TileRowIcon"
                         android:src="@drawable/ic_lock" />
-                    <TextView
-                        style="@style/Widget.QuickSlate.TileLabel"
-                        android:text="@string/tile_privacy_security" />
+
+                    <LinearLayout style="@style/Widget.QuickSlate.TileRowText">
+
+                        <TextView
+                            style="@style/Widget.QuickSlate.TileRowTitle"
+                            android:text="@string/tile_privacy_security" />
+
+                        <TextView
+                            style="@style/Widget.QuickSlate.TileRowDescription"
+                            android:text="@string/tile_desc_privacy_security" />
+
+                    </LinearLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/tile_sound_vibration"
-                style="@style/Widget.QuickSlate.Tile"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_columnWeight="1"
-                android:layout_gravity="fill"
-                android:layout_margin="4dp">
-                <LinearLayout style="@style/Widget.QuickSlate.TileContent">
+                style="@style/Widget.QuickSlate.TileRow.Middle">
+
+                <LinearLayout style="@style/Widget.QuickSlate.TileRowContent">
+
                     <ImageView
-                        style="@style/Widget.QuickSlate.TileIcon"
+                        style="@style/Widget.QuickSlate.TileRowIcon"
                         android:src="@drawable/ic_mobile_sound" />
-                    <TextView
-                        style="@style/Widget.QuickSlate.TileLabel"
-                        android:text="@string/tile_sound_vibration" />
+
+                    <LinearLayout style="@style/Widget.QuickSlate.TileRowText">
+
+                        <TextView
+                            style="@style/Widget.QuickSlate.TileRowTitle"
+                            android:text="@string/tile_sound_vibration" />
+
+                        <TextView
+                            style="@style/Widget.QuickSlate.TileRowDescription"
+                            android:text="@string/tile_desc_sound_vibration" />
+
+                    </LinearLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/tile_data_usage"
-                style="@style/Widget.QuickSlate.Tile"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_columnWeight="1"
-                android:layout_gravity="fill"
-                android:layout_margin="4dp">
-                <LinearLayout style="@style/Widget.QuickSlate.TileContent">
+                style="@style/Widget.QuickSlate.TileRow.Middle">
+
+                <LinearLayout style="@style/Widget.QuickSlate.TileRowContent">
+
                     <ImageView
-                        style="@style/Widget.QuickSlate.TileIcon"
+                        style="@style/Widget.QuickSlate.TileRowIcon"
                         android:src="@drawable/ic_data_usage" />
-                    <TextView
-                        style="@style/Widget.QuickSlate.TileLabel"
-                        android:text="@string/tile_data_usage" />
+
+                    <LinearLayout style="@style/Widget.QuickSlate.TileRowText">
+
+                        <TextView
+                            style="@style/Widget.QuickSlate.TileRowTitle"
+                            android:text="@string/tile_data_usage" />
+
+                        <TextView
+                            style="@style/Widget.QuickSlate.TileRowDescription"
+                            android:text="@string/tile_desc_data_usage" />
+
+                    </LinearLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/tile_alarms_reminders"
-                style="@style/Widget.QuickSlate.Tile"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_columnWeight="1"
-                android:layout_gravity="fill"
-                android:layout_margin="4dp">
-                <LinearLayout style="@style/Widget.QuickSlate.TileContent">
+                style="@style/Widget.QuickSlate.TileRow.Middle">
+
+                <LinearLayout style="@style/Widget.QuickSlate.TileRowContent">
+
                     <ImageView
-                        style="@style/Widget.QuickSlate.TileIcon"
-                        android:src="@drawable/ic_alarm" />
-                    <TextView
-                        style="@style/Widget.QuickSlate.TileLabel"
-                        android:text="@string/tile_alarms_reminders" />
+                        style="@style/Widget.QuickSlate.TileRowIcon"
+                        android:src="@drawable/ic_alarm_settings" />
+
+                    <LinearLayout style="@style/Widget.QuickSlate.TileRowText">
+
+                        <TextView
+                            style="@style/Widget.QuickSlate.TileRowTitle"
+                            android:text="@string/tile_alarms_reminders" />
+
+                        <TextView
+                            style="@style/Widget.QuickSlate.TileRowDescription"
+                            android:text="@string/tile_desc_alarms_reminders" />
+
+                    </LinearLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/tile_keyboard"
-                style="@style/Widget.QuickSlate.Tile"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_columnWeight="1"
-                android:layout_gravity="fill"
-                android:layout_margin="4dp">
-                <LinearLayout style="@style/Widget.QuickSlate.TileContent">
+                style="@style/Widget.QuickSlate.TileRow.Middle">
+
+                <LinearLayout style="@style/Widget.QuickSlate.TileRowContent">
+
                     <ImageView
-                        style="@style/Widget.QuickSlate.TileIcon"
+                        style="@style/Widget.QuickSlate.TileRowIcon"
                         android:src="@drawable/ic_keyboard_switch" />
-                    <TextView
-                        style="@style/Widget.QuickSlate.TileLabel"
-                        android:text="@string/tile_keyboard" />
+
+                    <LinearLayout style="@style/Widget.QuickSlate.TileRowText">
+
+                        <TextView
+                            style="@style/Widget.QuickSlate.TileRowTitle"
+                            android:text="@string/tile_keyboard" />
+
+                        <TextView
+                            style="@style/Widget.QuickSlate.TileRowDescription"
+                            android:text="@string/tile_desc_keyboard" />
+
+                    </LinearLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/tile_date_time"
-                style="@style/Widget.QuickSlate.Tile"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_columnWeight="1"
-                android:layout_gravity="fill"
-                android:layout_margin="4dp">
-                <LinearLayout style="@style/Widget.QuickSlate.TileContent">
+                style="@style/Widget.QuickSlate.TileRow.Middle">
+
+                <LinearLayout style="@style/Widget.QuickSlate.TileRowContent">
+
                     <ImageView
-                        style="@style/Widget.QuickSlate.TileIcon"
+                        style="@style/Widget.QuickSlate.TileRowIcon"
                         android:src="@drawable/ic_schedule" />
-                    <TextView
-                        style="@style/Widget.QuickSlate.TileLabel"
-                        android:text="@string/tile_date_time" />
+
+                    <LinearLayout style="@style/Widget.QuickSlate.TileRowText">
+
+                        <TextView
+                            style="@style/Widget.QuickSlate.TileRowTitle"
+                            android:text="@string/tile_date_time" />
+
+                        <TextView
+                            style="@style/Widget.QuickSlate.TileRowDescription"
+                            android:text="@string/tile_desc_date_time" />
+
+                    </LinearLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/tile_language"
-                style="@style/Widget.QuickSlate.Tile"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_columnWeight="1"
-                android:layout_gravity="fill"
-                android:layout_margin="4dp">
-                <LinearLayout style="@style/Widget.QuickSlate.TileContent">
+                style="@style/Widget.QuickSlate.TileRow.Middle">
+
+                <LinearLayout style="@style/Widget.QuickSlate.TileRowContent">
+
                     <ImageView
-                        style="@style/Widget.QuickSlate.TileIcon"
+                        style="@style/Widget.QuickSlate.TileRowIcon"
                         android:src="@drawable/ic_language" />
-                    <TextView
-                        style="@style/Widget.QuickSlate.TileLabel"
-                        android:text="@string/tile_language" />
+
+                    <LinearLayout style="@style/Widget.QuickSlate.TileRowText">
+
+                        <TextView
+                            style="@style/Widget.QuickSlate.TileRowTitle"
+                            android:text="@string/tile_language" />
+
+                        <TextView
+                            style="@style/Widget.QuickSlate.TileRowDescription"
+                            android:text="@string/tile_desc_language" />
+
+                    </LinearLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/tile_open_by_default"
-                style="@style/Widget.QuickSlate.Tile"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_columnWeight="1"
-                android:layout_gravity="fill"
-                android:layout_margin="4dp">
-                <LinearLayout style="@style/Widget.QuickSlate.TileContent">
+                style="@style/Widget.QuickSlate.TileRow.Middle">
+
+                <LinearLayout style="@style/Widget.QuickSlate.TileRowContent">
+
                     <ImageView
-                        style="@style/Widget.QuickSlate.TileIcon"
+                        style="@style/Widget.QuickSlate.TileRowIcon"
                         android:src="@drawable/ic_open_in_new" />
-                    <TextView
-                        style="@style/Widget.QuickSlate.TileLabel"
-                        android:text="@string/tile_open_by_default" />
+
+                    <LinearLayout style="@style/Widget.QuickSlate.TileRowText">
+
+                        <TextView
+                            style="@style/Widget.QuickSlate.TileRowTitle"
+                            android:text="@string/tile_open_by_default" />
+
+                        <TextView
+                            style="@style/Widget.QuickSlate.TileRowDescription"
+                            android:text="@string/tile_desc_open_by_default" />
+
+                    </LinearLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/tile_contactless_payments"
-                style="@style/Widget.QuickSlate.Tile"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_columnWeight="1"
-                android:layout_gravity="fill"
-                android:layout_margin="4dp">
-                <LinearLayout style="@style/Widget.QuickSlate.TileContent">
+                style="@style/Widget.QuickSlate.TileRow.Middle">
+
+                <LinearLayout style="@style/Widget.QuickSlate.TileRowContent">
+
                     <ImageView
-                        style="@style/Widget.QuickSlate.TileIcon"
+                        style="@style/Widget.QuickSlate.TileRowIcon"
                         android:src="@drawable/ic_contactless" />
-                    <TextView
-                        style="@style/Widget.QuickSlate.TileLabel"
-                        android:text="@string/tile_contactless_payments" />
+
+                    <LinearLayout style="@style/Widget.QuickSlate.TileRowText">
+
+                        <TextView
+                            style="@style/Widget.QuickSlate.TileRowTitle"
+                            android:text="@string/tile_contactless_payments" />
+
+                        <TextView
+                            style="@style/Widget.QuickSlate.TileRowDescription"
+                            android:text="@string/tile_desc_contactless_payments" />
+
+                    </LinearLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/tile_accounts"
-                style="@style/Widget.QuickSlate.Tile"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_columnWeight="1"
-                android:layout_gravity="fill"
-                android:layout_margin="4dp">
-                <LinearLayout style="@style/Widget.QuickSlate.TileContent">
+                style="@style/Widget.QuickSlate.TileRow.Middle">
+
+                <LinearLayout style="@style/Widget.QuickSlate.TileRowContent">
+
                     <ImageView
-                        style="@style/Widget.QuickSlate.TileIcon"
+                        style="@style/Widget.QuickSlate.TileRowIcon"
                         android:src="@drawable/ic_account_circle" />
-                    <TextView
-                        style="@style/Widget.QuickSlate.TileLabel"
-                        android:text="@string/tile_accounts" />
+
+                    <LinearLayout style="@style/Widget.QuickSlate.TileRowText">
+
+                        <TextView
+                            style="@style/Widget.QuickSlate.TileRowTitle"
+                            android:text="@string/tile_accounts" />
+
+                        <TextView
+                            style="@style/Widget.QuickSlate.TileRowDescription"
+                            android:text="@string/tile_desc_accounts" />
+
+                    </LinearLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-        </GridLayout>
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/tile_reset_data"
+                style="@style/Widget.QuickSlate.TileRow.Last">
+
+                <LinearLayout style="@style/Widget.QuickSlate.TileRowContent">
+
+                    <ImageView
+                        style="@style/Widget.QuickSlate.TileRowIcon"
+                        android:src="@drawable/ic_signal_cellular_alt" />
+
+                    <LinearLayout style="@style/Widget.QuickSlate.TileRowText">
+
+                        <TextView
+                            style="@style/Widget.QuickSlate.TileRowTitle"
+                            android:text="@string/qs_reset_data" />
+
+                        <TextView
+                            style="@style/Widget.QuickSlate.TileRowDescription"
+                            android:text="@string/tile_desc_reset_data" />
+
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <TextView
+                style="@style/Widget.QuickSlate.TileSectionHeader"
+                android:text="@string/section_shizuku_tiles" />
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/tile_stay_awake"
+                style="@style/Widget.QuickSlate.TileRow.First">
+
+                <LinearLayout style="@style/Widget.QuickSlate.TileRowContent">
+
+                    <ImageView
+                        style="@style/Widget.QuickSlate.TileRowIcon"
+                        android:src="@drawable/ic_coffee" />
+
+                    <LinearLayout style="@style/Widget.QuickSlate.TileRowText">
+
+                        <TextView
+                            style="@style/Widget.QuickSlate.TileRowTitle"
+                            android:text="@string/qs_stay_awake" />
+
+                        <TextView
+                            style="@style/Widget.QuickSlate.TileRowDescription"
+                            android:text="@string/tile_desc_stay_awake" />
+
+                    </LinearLayout>
+
+                    <com.google.android.material.materialswitch.MaterialSwitch
+                        android:id="@+id/stay_awake_switch"
+                        style="@style/Widget.QuickSlate.TileRowSwitch" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/tile_usb_mode"
+                style="@style/Widget.QuickSlate.TileRow.Last">
+
+                <LinearLayout style="@style/Widget.QuickSlate.TileRowContent">
+
+                    <ImageView
+                        style="@style/Widget.QuickSlate.TileRowIcon"
+                        android:src="@drawable/ic_usb" />
+
+                    <LinearLayout style="@style/Widget.QuickSlate.TileRowText">
+
+                        <TextView
+                            style="@style/Widget.QuickSlate.TileRowTitle"
+                            android:text="@string/qs_usb_mode" />
+
+                        <TextView
+                            style="@style/Widget.QuickSlate.TileRowDescription"
+                            android:text="@string/tile_desc_usb_mode" />
+
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+        </LinearLayout>
 
     </androidx.core.widget.NestedScrollView>
 

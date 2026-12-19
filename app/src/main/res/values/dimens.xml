@@ -1,11 +1,53 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+
     <dimen name="screen_margin">16dp</dimen>
-    
-    <!-- Tile label: Material 3 Title Small is 14sp. It may shrink to 11sp,
-         the smallest Material label size, so long names stay on one line. -->
-    <dimen name="tile_label_text_max">14sp</dimen>
-    <dimen name="tile_label_text_min">11sp</dimen>
-    <dimen name="tile_label_text_step">1sp</dimen>
-    
+
+    <!-- Shizuku access dialog -->
+    <dimen name="shizuku_dialog_padding_horizontal">24dp</dimen>
+    <dimen name="shizuku_dialog_padding_top">16dp</dimen>
+    <dimen name="shizuku_dialog_padding_bottom">24dp</dimen>
+    <dimen name="shizuku_dialog_paragraph_spacing">16dp</dimen>
+
+    <!-- Toolbar action -->
+    <dimen name="toolbar_action_min_size">48dp</dimen>
+    <dimen name="toolbar_action_padding_horizontal">12dp</dimen>
+
+    <!-- Tile list (home screen) -->
+    <dimen name="tile_list_padding_top">4dp</dimen>
+    <dimen name="tile_list_padding_bottom">24dp</dimen>
+    <dimen name="tile_row_corner_large">28dp</dimen>
+    <dimen name="tile_row_corner_small">8dp</dimen>
+    <dimen name="tile_row_gap">4dp</dimen>
+    <dimen name="tile_row_min_height">72dp</dimen>
+    <dimen name="tile_row_padding_horizontal">16dp</dimen>
+    <dimen name="tile_row_padding_vertical">12dp</dimen>
+    <dimen name="tile_row_icon_size">44dp</dimen>
+    <dimen name="tile_row_icon_padding">10dp</dimen>
+    <dimen name="tile_row_text_margin_start">16dp</dimen>
+    <dimen name="tile_row_description_spacing">2dp</dimen>
+    <dimen name="tile_section_margin_start">8dp</dimen>
+    <dimen name="tile_section_margin_top">16dp</dimen>
+    <dimen name="tile_section_margin_bottom">8dp</dimen>
+
+    <!-- USB mode screen -->
+    <dimen name="usb_mode_row_min_height">64dp</dimen>
+    <dimen name="usb_mode_row_padding_end">8dp</dimen>
+    <dimen name="usb_mode_card_padding_vertical">8dp</dimen>
+    <dimen name="usb_mode_bubble_size">40dp</dimen>
+    <dimen name="usb_mode_bubble_margin_end">16dp</dimen>
+    <dimen name="usb_mode_icon_size">22dp</dimen>
+    <dimen name="usb_mode_divider_height">1dp</dimen>
+    <dimen name="usb_mode_divider_margin">16dp</dimen>
+    <dimen name="usb_mode_progress_margin_bottom">12dp</dimen>
+    <dimen name="usb_mode_wave_thickness">4dp</dimen>
+    <dimen name="usb_mode_wave_corner">2dp</dimen>
+    <dimen name="usb_mode_wave_amplitude">3dp</dimen>
+    <dimen name="usb_mode_wavelength">40dp</dimen>
+    <dimen name="usb_mode_wave_speed">40dp</dimen>
+    <dimen name="usb_mode_caption_margin_horizontal">16dp</dimen>
+    <dimen name="usb_mode_caption_margin_top">12dp</dimen>
+    <dimen name="usb_mode_dialog_padding_horizontal">8dp</dimen>
+    <dimen name="usb_mode_dialog_padding_vertical">8dp</dimen>
+
 </resources>

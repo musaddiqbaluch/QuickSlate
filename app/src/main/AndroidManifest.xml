@@ -17,6 +17,7 @@
 
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
+
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
 
@@ -26,8 +27,13 @@
             android:name=".SettingsActivity"
             android:exported="false"
             android:parentActivityName=".MainActivity" />
-        
-                        <activity
+
+        <activity
+            android:name=".UsbModeActivity"
+            android:exported="false"
+            android:parentActivityName=".MainActivity" />
+
+        <activity
             android:name=".KeyboardPickerActivity"
             android:excludeFromRecents="true"
             android:exported="false"
@@ -259,7 +265,7 @@
         <service
             android:name=".QuickSettingsTiles$AlarmsRemindersTile"
             android:exported="true"
-            android:icon="@drawable/ic_alarm"
+            android:icon="@drawable/ic_alarm_settings"
             android:label="@string/qs_alarms_reminders"
             android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
 
@@ -267,8 +273,8 @@
                 <action android:name="android.service.quicksettings.action.QS_TILE" />
             </intent-filter>
         </service>
-        
-                <!-- Keyboard -->
+
+        <!-- Keyboard -->
         <service
             android:name=".QuickSettingsTiles$KeyboardTile"
             android:exported="true"
@@ -345,6 +351,54 @@
                 <action android:name="android.service.quicksettings.action.QS_TILE" />
             </intent-filter>
         </service>
+
+        <!-- Stay awake -->
+        <service
+            android:name=".StayAwakeTile"
+            android:exported="true"
+            android:icon="@drawable/ic_coffee"
+            android:label="@string/qs_stay_awake"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+
+            <meta-data
+                android:name="android.service.quicksettings.TOGGLEABLE_TILE"
+                android:value="true" />
+        </service>
+
+        <!-- Reset mobile data -->
+        <service
+            android:name=".ResetDataTile"
+            android:exported="true"
+            android:icon="@drawable/ic_signal_cellular_alt"
+            android:label="@string/qs_reset_data"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <!-- USB mode -->
+        <service
+            android:name=".UsbModeTile"
+            android:exported="true"
+            android:icon="@drawable/ic_usb"
+            android:label="@string/qs_usb_mode"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <provider
+            android:name="rikka.shizuku.ShizukuProvider"
+            android:authorities="com.musaddiqbaluch.quickslate.shizuku"
+            android:enabled="true"
+            android:exported="true"
+            android:multiprocess="false"
+            android:permission="android.permission.INTERACT_ACROSS_USERS_FULL" />
 
     </application>
 

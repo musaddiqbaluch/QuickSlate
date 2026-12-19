@@ -1,4 +1,3 @@
-
 package com.musaddiqbaluch.quickslate;
 
 import android.app.Activity;
@@ -6,6 +5,7 @@ import android.app.Dialog;
 import android.content.Context;
 import android.content.res.ColorStateList;
 import android.graphics.Color;
+import android.graphics.Insets;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Build;
@@ -17,7 +17,7 @@ import android.view.Window;
 import android.view.WindowInsets;
 import android.view.WindowManager;
 import android.view.WindowMetrics;
-import android.graphics.Insets;
+import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -25,13 +25,25 @@ import android.widget.TextView;
 import androidx.annotation.DrawableRes;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.core.graphics.ColorUtils;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsCompat;
 
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.divider.MaterialDivider;
 
 import java.util.List;
 
-/** Bottom-aligned information dialog with fixed header and action button. */
+/**
+ * Bottom-aligned information dialog with a fixed header and action button.
+ *
+ * The dialog window is edge-to-edge (the same approach Material's own
+ * BottomSheetDialog uses): the sheet is drawn behind the navigation bar, and
+ * the system bar insets are added as bottom padding so the content never sits
+ * under the bar. The navigation bar is transparent and its icons follow the
+ * sheet color, so the sheet always looks like it continues to the screen edge.
+ */
 public final class InfoDialog {
 
     private static final int TABLET_MAX_WIDTH_DP = 600;
@@ -118,9 +130,9 @@ public final class InfoDialog {
                     availableHeight / density < 620f
                             || fontScale >= 1.30f;
 
-            int horizontalPadding = dp(context, compact ? 20 : 24);
-            int topPadding = dp(context, compact ? 8 : 12);
-            int bottomPadding = dp(context, compact ? 12 : 16);
+            final int horizontalPadding = dp(context, compact ? 20 : 24);
+            final int topPadding = dp(context, compact ? 8 : 12);
+            final int bottomPadding = dp(context, compact ? 12 : 16);
 
             int maxDialogHeight = (int) (
                     availableHeight * MAX_DIALOG_HEIGHT_FRACTION
@@ -150,18 +162,20 @@ public final class InfoDialog {
             );
 
             final int primaryColor = resolveThemeColor(
-        context,
-        androidx.appcompat.R.attr.colorPrimary,
-        Color.BLACK
-);
+                    context,
+                    androidx.appcompat.R.attr.colorPrimary,
+                    Color.BLACK
+            );
 
             final int onPrimaryColor = resolveThemeColor(
-        context,
-        com.google.android.material.R.attr.colorOnPrimary,
-        Color.WHITE
-);
+                    context,
+                    com.google.android.material.R.attr.colorOnPrimary,
+                    Color.WHITE
+            );
 
-            final Dialog dialog = new Dialog(context);
+            // The Material bottom sheet dialog theme gives a full-screen,
+            // non-floating, translucent window with the slide-up animation.
+            final Dialog dialog = new Dialog(context, resolveSheetTheme(context));
 
             dialog.setCancelable(true);
             dialog.setCanceledOnTouchOutside(true);
@@ -172,18 +186,19 @@ public final class InfoDialog {
             );
 
             // Root container.
-            LinearLayout root = view.findViewById(
+            LinearLayout foundRoot = view.findViewById(
                     R.id.sheet_root
             );
 
-            if (root == null && view instanceof LinearLayout) {
-                root = (LinearLayout) view;
+            if (foundRoot == null && view instanceof LinearLayout) {
+                foundRoot = (LinearLayout) view;
             }
 
-            if (root == null) {
-                dialog.dismiss();
+            if (foundRoot == null) {
                 return false;
             }
+
+            final LinearLayout root = foundRoot;
 
             root.setPadding(
                     horizontalPadding,
@@ -192,7 +207,8 @@ public final class InfoDialog {
                     bottomPadding
             );
 
-            // Rounded top corners, matching a modal sheet.
+            // Rounded top corners, matching a modal sheet. The background also
+            // fills the area behind the navigation bar.
             GradientDrawable background = new GradientDrawable();
             background.setColor(sheetColor);
 
@@ -223,6 +239,9 @@ public final class InfoDialog {
             );
 
             heading.setText(title);
+            applyTextStyle(heading,
+                    com.google.android.material.R.attr.textAppearanceHeadlineSmall,
+                    com.google.android.material.R.attr.colorOnSurface);
 
             // Scrollable sections.
             LinearLayout container = view.findViewById(
@@ -261,6 +280,13 @@ public final class InfoDialog {
                 sectionHeading.setText(sections.get(i).heading);
                 sectionBody.setText(sections.get(i).body);
 
+                applyTextStyle(sectionHeading,
+                        com.google.android.material.R.attr.textAppearanceTitleMedium,
+                        com.google.android.material.R.attr.colorOnSurface);
+                applyTextStyle(sectionBody,
+                        com.google.android.material.R.attr.textAppearanceBodyMedium,
+                        com.google.android.material.R.attr.colorOnSurfaceVariant);
+
                 container.addView(block);
             }
 
@@ -282,6 +308,9 @@ public final class InfoDialog {
 
             button.setText(buttonText);
             button.setAllCaps(false);
+            applyTextStyle(button,
+                    com.google.android.material.R.attr.textAppearanceLabelLarge,
+                    0);
             button.setTextColor(onPrimaryColor);
             button.setBackgroundTintList(
                     ColorStateList.valueOf(primaryColor)
@@ -296,35 +325,67 @@ public final class InfoDialog {
                     }
             );
 
-            dialog.setContentView(view);
-
-            // Keep the dialog at the bottom instead of using
-            // BottomSheetBehavior's separate positioning system.
+            // Full-screen frame: the sheet sits at the bottom, and a tap on the
+            // empty area above it dismisses the dialog.
             boolean tablet = context.getResources()
                     .getConfiguration().smallestScreenWidthDp >= 600;
+            final boolean fullWidth = !tablet;
 
-            int dialogWidth = tablet
+            int sheetWidth = tablet
                     ? Math.min(
                             availableWidth,
                             dp(context, TABLET_MAX_WIDTH_DP)
                     )
-                    : WindowManager.LayoutParams.MATCH_PARENT;
+                    : ViewGroup.LayoutParams.MATCH_PARENT;
 
-            applyWindow(
-                    dialog.getWindow(),
-                    dialogWidth,
-                    sheetColor
+            FrameLayout frame = new FrameLayout(context);
+
+            frame.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    dialog.cancel();
+                }
+            });
+            frame.setImportantForAccessibility(
+                    View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+
+            // Taps on the sheet itself must not reach the frame behind it.
+            view.setClickable(true);
+
+            frame.addView(
+                    view,
+                    new FrameLayout.LayoutParams(
+                            sheetWidth,
+                            ViewGroup.LayoutParams.WRAP_CONTENT,
+                            Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL
+                    )
             );
+
+            // Keep the content clear of the system bars while the sheet
+            // background continues behind them.
+            ViewCompat.setOnApplyWindowInsetsListener(
+                    frame,
+                    (v, insets) -> {
+                        androidx.core.graphics.Insets bars = insets.getInsets(
+                                WindowInsetsCompat.Type.systemBars()
+                                        | WindowInsetsCompat.Type.displayCutout());
+
+                        root.setPadding(
+                                horizontalPadding + (fullWidth ? bars.left : 0),
+                                topPadding,
+                                horizontalPadding + (fullWidth ? bars.right : 0),
+                                bottomPadding + bars.bottom
+                        );
+
+                        return insets;
+                    }
+            );
+
+            dialog.setContentView(frame);
+
+            applyWindow(dialog.getWindow(), frame, sheetColor);
 
             dialog.show();
-
-            // Reapply after show because Dialog may recalculate
-            // its window dimensions during the show operation.
-            applyWindow(
-                    dialog.getWindow(),
-                    dialogWidth,
-                    sheetColor
-            );
 
             return true;
 
@@ -341,10 +402,17 @@ public final class InfoDialog {
 
     private static void applyWindow(
             @Nullable Window window,
-            int width,
+            @NonNull View content,
             int sheetColor) {
 
         if (window == null) return;
+
+        // Draw edge-to-edge and take over the system bar backgrounds.
+        WindowCompat.setDecorFitsSystemWindows(window, false);
+
+        window.addFlags(
+                WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS
+        );
 
         window.setBackgroundDrawable(
                 new ColorDrawable(Color.TRANSPARENT)
@@ -354,13 +422,9 @@ public final class InfoDialog {
                 WindowManager.LayoutParams.FLAG_DIM_BEHIND
         );
 
-        window.setGravity(
-                Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL
-        );
-
         window.setLayout(
-                width,
-                WindowManager.LayoutParams.WRAP_CONTENT
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.MATCH_PARENT
         );
 
         WindowManager.LayoutParams params =
@@ -369,7 +433,58 @@ public final class InfoDialog {
         params.dimAmount = DIM_AMOUNT;
         window.setAttributes(params);
 
-        window.setNavigationBarColor(sheetColor);
+        // The sheet color shows through the transparent bars, so no scrim
+        // should be drawn over it.
+        window.setNavigationBarColor(Color.TRANSPARENT);
+        window.setStatusBarColor(Color.TRANSPARENT);
+
+        if (Build.VERSION.SDK_INT >= 29) {
+            window.setNavigationBarContrastEnforced(false);
+        }
+
+        // Navigation bar icons: dark on a light sheet, light on a dark one.
+        boolean lightSheet = ColorUtils.calculateLuminance(sheetColor) > 0.5;
+
+        WindowCompat.getInsetsController(window, content)
+                .setAppearanceLightNavigationBars(lightSheet);
+    }
+
+    /**
+     * Applies a Material 3 type role (sp sizes, weight, line height, tracking)
+     * and, optionally, a semantic color role. Pass 0 to keep the color unchanged.
+     * Dialog roles: Headline Small (title), Title Medium (section headings),
+     * Body Medium (text), Label Large (button).
+     */
+    private static void applyTextStyle(
+            @NonNull TextView view,
+            int textAppearanceAttr,
+            int colorAttr) {
+
+        Context context = view.getContext();
+        TypedValue value = new TypedValue();
+
+        if (context.getTheme().resolveAttribute(textAppearanceAttr, value, true)
+                && value.resourceId != 0) {
+            view.setTextAppearance(value.resourceId);
+        }
+
+        if (colorAttr != 0) {
+            view.setTextColor(resolveThemeColor(context, colorAttr, view.getCurrentTextColor()));
+        }
+    }
+
+    /** The Material bottom sheet dialog theme of the app, with a safe fallback. */
+    private static int resolveSheetTheme(@NonNull Context context) {
+        TypedValue value = new TypedValue();
+
+        if (context.getTheme().resolveAttribute(
+                com.google.android.material.R.attr.bottomSheetDialogTheme,
+                value,
+                true) && value.resourceId != 0) {
+            return value.resourceId;
+        }
+
+        return com.google.android.material.R.style.ThemeOverlay_Material3_BottomSheetDialog;
     }
 
     private static int resolveThemeColor(

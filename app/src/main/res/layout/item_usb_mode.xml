@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/Widget.QuickSlate.UsbRow">
+
+    <FrameLayout
+        android:id="@+id/usb_mode_bubble"
+        style="@style/Widget.QuickSlate.UsbRowBubble">
+
+        <ImageView
+            android:id="@+id/usb_mode_icon"
+            style="@style/Widget.QuickSlate.UsbRowIcon" />
+
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/usb_mode_title"
+        style="@style/Widget.QuickSlate.UsbRowTitle" />
+
+    <com.google.android.material.radiobutton.MaterialRadioButton
+        android:id="@+id/usb_mode_radio"
+        style="@style/Widget.QuickSlate.UsbRowRadio" />
+
+</LinearLayout>

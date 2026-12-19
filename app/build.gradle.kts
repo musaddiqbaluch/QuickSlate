@@ -11,11 +11,16 @@ android {
     defaultConfig {
         minSdk = 26
         targetSdk = 37
-        versionCode = 3
-        versionName = "1.5"
+        versionCode = 4
+        versionName = "1.6"
     }
 
     buildTypes {
+        getByName("debug") {
+            isMinifyEnabled = false
+            // Signed with the 'picked-1ac7b684-my-official-keystore-366225667640812468' keystore in CodeAssist. Add a
+            // signingConfigs block here and point this build type at it.
+        }
         getByName("release") {
             isMinifyEnabled = false
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
@@ -32,4 +37,13 @@ android {
 
 dependencies {
     implementation("com.google.android.material:material:1.14.0")
+    implementation("dev.rikka.shizuku:shared:13.1.5")
+    implementation("dev.rikka.shizuku:provider:13.1.5")
+    implementation("dev.rikka.shizuku:api:13.1.5")
+    implementation("dev.rikka.shizuku:aidl:13.1.5")
+    implementation("androidx.graphics:graphics-shapes:1.1.0")
+    // implementation("material3-android-1.5.0.aar") // no Maven coordinate; 1 file(s) in CodeAssist
+    implementation("androidx.compose.ui:ui-graphics:1.13.1")
+    // implementation("ui-graphics-android-1.13.1.aar") // no Maven coordinate; 1 file(s) in CodeAssist
+    implementation("androidx.collection:collection:1.5.0")
 }

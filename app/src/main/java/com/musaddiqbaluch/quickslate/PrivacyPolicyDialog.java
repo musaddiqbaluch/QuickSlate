@@ -4,6 +4,7 @@ import android.app.Activity;
 
 import androidx.annotation.MainThread;
 import androidx.annotation.Nullable;
+import androidx.annotation.StringRes;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -21,6 +22,7 @@ public final class PrivacyPolicyDialog {
         sections.add(section(activity, R.string.privacy_overview_title, R.string.privacy_overview_body));
         sections.add(section(activity, R.string.privacy_internet_title, R.string.privacy_internet_body));
         sections.add(section(activity, R.string.privacy_permissions_title, R.string.privacy_permissions_body));
+        sections.add(section(activity, R.string.privacy_shizuku_title, R.string.privacy_shizuku_body));
         sections.add(section(activity, R.string.privacy_data_title, R.string.privacy_data_body));
         sections.add(section(activity, R.string.privacy_tracking_title, R.string.privacy_tracking_body));
         sections.add(section(activity, R.string.privacy_links_title, R.string.privacy_links_body));
@@ -31,7 +33,9 @@ public final class PrivacyPolicyDialog {
                 activity.getString(R.string.privacy_button));
     }
 
-    private static InfoDialog.Section section(Activity activity, int title, int body) {
+    private static InfoDialog.Section section(Activity activity,
+                                              @StringRes int title,
+                                              @StringRes int body) {
         return new InfoDialog.Section(activity.getString(title), activity.getString(body));
     }
 }

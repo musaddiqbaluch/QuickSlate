@@ -1,131 +1,322 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
+    <!-- ========================================================= -->
+    <!-- Application -->
+    <!-- ========================================================= -->
+
     <string name="app_name">Quick Slate</string>
 
+
+    <!-- ========================================================= -->
     <!-- Navigation -->
+    <!-- ========================================================= -->
+
     <string name="action_back">Back</string>
     <string name="action_settings">Settings</string>
 
-    <!-- In-app tiles -->
+
+    <!-- ========================================================= -->
+    <!-- Dashboard: Settings Shortcuts -->
+    <!-- ========================================================= -->
+
+    <!-- System and Device Management -->
     <string name="tile_accessibility">Accessibility</string>
-    <string name="tile_apps">App management</string>
-    <string name="tile_default_assistant">Default assistant</string>
-    <string name="tile_battery">Battery usage</string>
-    <string name="tile_developer_options">Developer options</string>
-    <string name="tile_all_files_access">All files access</string>
-    <string name="tile_install_unknown_apps">Install unknown apps</string>
-    <string name="tile_notifications">Quick notifications</string>
-    <string name="tile_usage_access">Usage access</string>
-    <string name="tile_default_apps">Default apps</string>
-    <string name="tile_modify_system_settings">Modify settings</string>
-    <string name="tile_display_over_other_apps">Display over apps</string>
-    <string name="tile_storage">Storage access</string>
-    <string name="tile_vpn">VPN settings</string>
-    <string name="tile_privacy_security">Privacy &amp; security</string>
-    <string name="tile_sound_vibration">Sound &amp; vibration</string>
-    <string name="tile_data_usage">Data usage</string>
-    <string name="tile_alarms_reminders">Alarms &amp; reminders</string>
-    <string name="tile_keyboard">Keyboard switch </string>
-    <string name="tile_date_time">Date &amp; time</string>
+    <string name="tile_apps">App Management</string>
+    <string name="tile_battery">Battery Usage</string>
+    <string name="tile_storage">Storage Access</string>
+    <string name="tile_data_usage">Data Usage</string>
+
+    <!-- Permissions and Special Access -->
+    <string name="tile_all_files_access">All Files Access</string>
+    <string name="tile_install_unknown_apps">Install Unknown Apps</string>
+    <string name="tile_usage_access">Usage Access</string>
+    <string name="tile_modify_system_settings">Modify Settings</string>
+    <string name="tile_display_over_other_apps">Display Over Apps</string>
+    <string name="tile_alarms_reminders">Alarms &amp; Reminders</string>
+
+    <!-- Default Applications and Input -->
+    <string name="tile_default_assistant">Default Assistant</string>
+    <string name="tile_default_apps">Default Apps</string>
+    <string name="tile_open_by_default">Open by Default</string>
+    <string name="tile_keyboard">Keyboard Switch</string>
+
+    <!-- Privacy, Security and Connectivity -->
+    <string name="tile_privacy_security">Privacy &amp; Security</string>
+    <string name="tile_vpn">VPN Settings</string>
+    <string name="tile_contactless_payments">NFC Payments</string>
+    <string name="tile_accounts">User Accounts</string>
+
+    <!-- Display, Sound and Regional Preferences -->
+    <string name="tile_notifications">Quick Notifications</string>
+    <string name="tile_sound_vibration">Sound &amp; Vibration</string>
+    <string name="tile_date_time">Date &amp; Time</string>
     <string name="tile_language">Language</string>
-    <string name="tile_open_by_default">Open by default</string>
-    <string name="tile_contactless_payments">NFC payments</string>
-    <string name="tile_accounts">Accounts</string>
 
-    <!-- Quick Settings tile labels -->
+    <!-- Developer Settings -->
+    <string name="tile_developer_options">Developer Options</string>
+
+
+    <!-- ========================================================= -->
+    <!-- Quick Settings: Tile Labels -->
+    <!-- ========================================================= -->
+
+    <!-- System and Device Management -->
     <string name="qs_accessibility">Accessibility</string>
-    <string name="qs_apps">App management</string>
-    <string name="qs_default_assistant">Default assistant</string>
-    <string name="qs_battery">Battery usage</string>
-    <string name="qs_developer">Developer options</string>
-    <string name="qs_all_files">All files access</string>
-    <string name="qs_unknown_apps">Unknown apps</string>
-    <string name="qs_notifications">Quick notifications</string>
-    <string name="qs_usage_access">Usage access</string>
-    <string name="qs_default_apps">Default apps</string>
-    <string name="qs_modify_settings">System settings</string>
-    <string name="qs_overlay">Display over apps</string>
-    <string name="qs_storage">Storage access</string>
-    <string name="qs_vpn">VPN settings</string>
-    <string name="qs_privacy_security">Privacy &amp; security</string>
-    <string name="qs_sound_vibration">Sound &amp; vibration</string>
-    <string name="qs_data_usage">Data usage</string>
-    <string name="qs_alarms_reminders">Alarms &amp; reminders</string>
-    <string name="qs_keyboard">Keyboard switch</string>
-    <string name="qs_date_time">Date &amp; time</string>
-    <string name="qs_language">Language</string>
-    <string name="qs_open_by_default">Open by default</string>
-    <string name="qs_contactless_payments">NFC payments</string>
-    <string name="qs_accounts">Accounts</string>
+    <string name="qs_apps">App Management</string>
+    <string name="qs_battery">Battery Usage</string>
+    <string name="qs_storage">Storage Access</string>
+    <string name="qs_data_usage">Data Usage</string>
 
-    <!-- Errors -->
+    <!-- Permissions and Special Access -->
+    <string name="qs_all_files">All Files Access</string>
+    <string name="qs_unknown_apps">Unknown Apps</string>
+    <string name="qs_usage_access">Usage Access</string>
+    <string name="qs_modify_settings">System Settings</string>
+    <string name="qs_overlay">Display Over Apps</string>
+    <string name="qs_alarms_reminders">Alarms &amp; Reminders</string>
+
+    <!-- Default Applications and Input -->
+    <string name="qs_default_assistant">Default Assistant</string>
+    <string name="qs_default_apps">Default Apps</string>
+    <string name="qs_open_by_default">Open by Default</string>
+    <string name="qs_keyboard">Keyboard Switch</string>
+
+    <!-- Privacy, Security and Connectivity -->
+    <string name="qs_privacy_security">Privacy &amp; Security</string>
+    <string name="qs_vpn">VPN Settings</string>
+    <string name="qs_contactless_payments">NFC Payments</string>
+    <string name="qs_accounts">User Accounts</string>
+
+    <!-- Display, Sound and Regional Preferences -->
+    <string name="qs_notifications">Quick Notifications</string>
+    <string name="qs_sound_vibration">Sound &amp; Vibration</string>
+    <string name="qs_date_time">Date &amp; Time</string>
+    <string name="qs_language">Language</string>
+
+    <!-- Developer Settings -->
+    <string name="qs_developer">Developer Options</string>
+
+
+    <!-- ========================================================= -->
+    <!-- Error Messages -->
+    <!-- ========================================================= -->
+
     <string name="settings_unavailable">This settings screen isn\'t available on your device.</string>
     <string name="link_unavailable">No app available to open this link.</string>
+    <string name="unsupported_on_device">This isn\'t supported on your device.</string>
 
-    <!-- Settings screen -->
+
+    <!-- ========================================================= -->
+    <!-- Settings Screen -->
+    <!-- ========================================================= -->
+
+    <!-- Screen Sections -->
     <string name="settings_title">Settings</string>
     <string name="section_feedback">Feedback</string>
     <string name="section_about">About</string>
     <string name="section_developer">Developer</string>
 
-    <!-- Haptic feedback -->
+
+    <!-- ========================================================= -->
+    <!-- Settings: Haptic Feedback -->
+    <!-- ========================================================= -->
+
     <string name="setting_haptics">Haptic feedback</string>
     <string name="setting_haptics_summary">Vibrate when you tap a tile</string>
     <string name="setting_haptics_strength">Strength</string>
+
+    <!-- Haptic Intensity Options -->
     <string name="haptics_light">Light</string>
     <string name="haptics_medium">Medium</string>
     <string name="haptics_heavy">Heavy</string>
 
-    <!-- Developer information -->
+
+    <!-- ========================================================= -->
+    <!-- Settings: Developer Information -->
+    <!-- ========================================================= -->
+
     <string name="dev_name">Musaddiq Baluch</string>
     <string name="dev_description">No craft is ever truly finished, nor is any discovery the last. What one generation creates, another will question, refine, and remake. And so the work continues, long after its makers are gone.</string>
 
-    <!-- Settings rows -->
+
+    <!-- ========================================================= -->
+    <!-- Settings: About and External Resources -->
+    <!-- ========================================================= -->
+
+    <!-- Resource Links -->
     <string name="setting_source_code">Source code</string>
     <string name="setting_licenses">Open-source licenses</string>
     <string name="setting_privacy">Privacy policy</string>
     <string name="setting_version">App version</string>
 
-    <!-- External links -->
+    <!-- External URLs -->
     <string name="source_code_url">https://github.com/YOUR_USERNAME/YOUR_REPO</string>
     <string name="license_url">https://github.com/YOUR_USERNAME/YOUR_REPO/blob/main/LICENSE</string>
     <string name="github_url">https://github.com/YOUR_USERNAME</string>
+    <string name="github_button">GitHub</string>
 
-    <!-- Privacy policy dialog -->
+
+    <!-- ========================================================= -->
+    <!-- Dialog: Privacy Policy -->
+    <!-- ========================================================= -->
+
+    <!-- Dialog Controls -->
     <string name="privacy_title">Privacy policy</string>
     <string name="privacy_button">Close</string>
 
+    <!-- Policy: Overview -->
     <string name="privacy_overview_title">Overview</string>
-    <string name="privacy_overview_body">Quick Slate is a shortcut app. It only opens Android\'s own system settings screens.</string>
+    <string name="privacy_overview_body">Quick Slate is a shortcut app. It opens Android\'s own system settings screens. For people who use Shizuku, it also offers optional advanced features.</string>
 
+    <!-- Policy: Internet Access -->
     <string name="privacy_internet_title">Internet</string>
     <string name="privacy_internet_body">The app has no Internet permission and works fully offline.</string>
 
+    <!-- Policy: Permissions -->
     <string name="privacy_permissions_title">Permissions</string>
-    <string name="privacy_permissions_body">The only permission is vibration, used for haptic feedback when enabled in Settings. The app does not read or change any system setting itself.</string>
+    <string name="privacy_permissions_body">The only Android permission is vibration, used for haptic feedback when enabled in Settings.</string>
 
+    <!-- Policy: Shizuku -->
+    <string name="privacy_shizuku_title">Shizuku</string>
+    <string name="privacy_shizuku_body">Shizuku access is optional and is meant only for Shizuku users who want complete control over advanced features. Quick Slate asks for it only when you tap a Shizuku button, and you can decline. It runs no background service and sends no information anywhere. You can withdraw access at any time in the Shizuku app.</string>
+
+    <!-- Policy: Data Handling -->
     <string name="privacy_data_title">Your data</string>
-    <string name="privacy_data_body">Nothing is collected, stored off your device or shared. Your haptic preference stays on this device.</string>
+    <string name="privacy_data_body">Nothing is collected, stored off your device or shared. Your preferences stay on this device.</string>
 
+    <!-- Policy: Advertising and Tracking -->
     <string name="privacy_tracking_title">Ads and tracking</string>
     <string name="privacy_tracking_body">There are no ads, analytics or trackers.</string>
 
+    <!-- Policy: Open Source and External Links -->
     <string name="privacy_links_title">Open source and links</string>
     <string name="privacy_links_body">The source code is public, so you can verify how the app works. The Source Code, License and GitHub links open your browser. Quick Slate does not control those external websites.</string>
 
+    <!-- Policy: Updates -->
     <string name="privacy_changes_title">Changes</string>
     <string name="privacy_changes_body">If this policy changes, it will be updated here in the app.</string>
 
-    <!-- Open-source licenses dialog -->
+
+    <!-- ========================================================= -->
+    <!-- Dialog: Open-Source Licenses -->
+    <!-- ========================================================= -->
+
+    <!-- Dialog Controls -->
     <string name="licenses_title">Open-source licenses</string>
     <string name="licenses_button">Close</string>
+
+    <!-- AndroidX -->
     <string name="licenses_androidx_title">AndroidX</string>
     <string name="licenses_androidx_body">Copyright The Android Open Source Project. Licensed under the Apache License 2.0.</string>
+
+    <!-- Material Components -->
     <string name="licenses_material_title">Material Components for Android</string>
     <string name="licenses_material_body">Copyright Google LLC. Licensed under the Apache License 2.0.</string>
-    <string name="github_button">GitHub</string>
-    
-        <string name="unsupported_on_device">This isn\'t supported on your device.</string>
+
+
+    <!-- ========================================================= -->
+    <!-- Shizuku Integration -->
+    <!-- ========================================================= -->
+
+    <!-- Toolbar Action -->
+    <string name="shizuku_action_title">Shizuku</string>
+
+    <!-- Access Request Dialog -->
+    <string name="shizuku_dialog_title">Allow Shizuku access</string>
+    <string name="shizuku_dialog_message">Quick Slate uses Shizuku to perform system actions that standard apps are not permitted to run. Select Continue to review the request in Shizuku.</string>
+    <string name="shizuku_dialog_note">You can revoke access at any time from the Shizuku app.</string>
+    <string name="shizuku_dialog_confirm">Continue</string>
+    <string name="shizuku_dialog_cancel">Not now</string>
+
+    <!-- Access and Service Status -->
+    <string name="shizuku_message_running">Shizuku is running and access is granted.</string>
+    <string name="shizuku_message_granted">Access granted. Shizuku actions are now available.</string>
+    <string name="shizuku_message_denied">Access was not granted. Shizuku actions will remain unavailable.</string>
+    <string name="shizuku_message_blocked">Access is blocked. Allow Quick Slate in the Shizuku app to continue.</string>
+    <string name="shizuku_message_not_running">Shizuku is not running. Start the Shizuku service, then try again.</string>
+    <string name="shizuku_message_unsupported">This version of Shizuku is not supported. Update Shizuku and try again.</string>
+    <string name="shizuku_message_unavailable">Unable to reach Shizuku. Restart the Shizuku service and try again.</string>
+
+    <!-- Shizuku Tiles -->
+    <string name="qs_stay_awake">Stay Awake</string>
+    <string name="qs_reset_data">Reset Mobile Network</string>
+    <string name="qs_usb_mode">USB Mode</string>
+
+    <!-- Stay Awake Results -->
+    <string name="stay_awake_message_on">Stay awake is on. The screen will stay on until you turn it off.</string>
+    <string name="stay_awake_message_off">Stay awake is off. Your previous screen timeout was restored.</string>
+
+    <!-- Unsupported Devices -->
+    <string name="shizuku_message_device_unsupported">This device does not support this action.</string>
+    <string name="shizuku_message_action_unsupported">Your device did not accept this command, so the action is not supported here.</string>
+
+
+    <!-- ========================================================= -->
+    <!-- Home: Tile List -->
+    <!-- ========================================================= -->
+
+    <!-- Home: Section Titles -->
+    <string name="section_normal_tiles">Normal tiles</string>
+    <string name="section_shizuku_tiles">Shizuku tiles</string>
+
+    <string name="stay_awake_state_on">On</string>
+    <string name="stay_awake_state_off">Off</string>
+
+    <!-- Home: Tile Descriptions -->
+    <string name="tile_desc_usb_mode">Configure USB connection mode</string>
+    <string name="tile_desc_accessibility">Assistive features and services</string>
+    <string name="tile_desc_apps">View and manage installed apps</string>
+    <string name="tile_desc_default_assistant">Choose your voice assistant</string>
+    <string name="tile_desc_battery">See what uses your battery</string>
+    <string name="tile_desc_developer">Advanced options for developers</string>
+    <string name="tile_desc_all_files">Apps that can access all files</string>
+    <string name="tile_desc_unknown_apps">Allow installs from other sources</string>
+    <string name="tile_desc_notifications">Control app notifications</string>
+    <string name="tile_desc_usage_access">Apps that can read usage data</string>
+    <string name="tile_desc_default_apps">Browser, phone, SMS and more</string>
+    <string name="tile_desc_modify_settings">Apps that can change settings</string>
+    <string name="tile_desc_overlay">Apps that can draw over others</string>
+    <string name="tile_desc_storage">Check storage and free up space</string>
+    <string name="tile_desc_vpn">Set up and manage VPNs</string>
+    <string name="tile_desc_privacy_security">Lock screen and security options</string>
+    <string name="tile_desc_sound_vibration">Volume, ringtone and vibration</string>
+    <string name="tile_desc_data_usage">Track mobile data and Wi-Fi use</string>
+    <string name="tile_desc_alarms_reminders"> Opne alarm and reminder settings</string>
+    <string name="tile_desc_keyboard">Switch your input method</string>
+    <string name="tile_desc_date_time">Set date, time and time zone</string>
+    <string name="tile_desc_language">Change the system language</string>
+    <string name="tile_desc_open_by_default">Choose which app opens links</string>
+    <string name="tile_desc_contactless_payments">Open the NFC payment settings</string>
+    <string name="tile_desc_accounts">Manage accounts and sync</string>
+    <string name="tile_desc_stay_awake">Keep the screen stay awake</string>
+    <string name="tile_desc_reset_data">Open the network reset screen</string>
+
+    <!-- ========================================================= -->
+    <!-- USB Mode -->
+    <!-- ========================================================= -->
+
+    <string name="usb_mode_title">USB mode</string>
+    <string name="usb_mode_done">Done</string>
+
+    <!-- Options -->
+    <string name="usb_mode_file_transfer">File transfer</string>
+    <string name="usb_mode_tethering">USB tethering</string>
+    <string name="usb_mode_midi">MIDI</string>
+    <string name="usb_mode_ptp">PTP</string>
+    <string name="usb_mode_none">No data transfer</string>
+
+    <!-- Captions -->
+    <string name="usb_mode_caption_default">Changes apply to the current USB connection. Only connect to trusted devices.</string>
+    <string name="usb_mode_caption_needs_shizuku">Shizuku access is needed to show and change the USB mode.</string>
+    <string name="usb_mode_caption_unknown">The current USB mode is not one of these options. Choose one to switch.</string>
+
+    <!-- Results -->
+    <string name="usb_mode_device_unsupported">This phone does not allow Quick Slate to read or change its USB mode.</string>
+    <string name="usb_mode_apply_failed">Your phone did not switch to this USB mode. It may not be supported on this device.</string>
+
+    <!-- Accessibility -->
+    <string name="usb_mode_selected">Selected</string>
+    <string name="usb_mode_not_selected">Not selected</string>
 
 </resources>

@@ -21,7 +21,10 @@ about Kotlin metadata it cannot rewrite; raising the AGP version clears that.
 
 ## Notes
 
+- Module 'app' signs its 'debug' build with the 'picked-1ac7b684-my-official-keystore-366225667640812468' keystore, which lives in the app keystore registry rather than in the project. Add a signingConfigs block and your keystore to sign it with Gradle.
 - Module 'app' signs its 'release' build with the 'picked-1ac7b684-my-official-keystore-366225667640812468' keystore, which lives in the app keystore registry rather than in the project. Add a signingConfigs block and your keystore to sign it with Gradle.
+- Module 'app' depends on the library 'material3-android-1.5.0.aar', which has no Maven coordinate to write into a Gradle build file. Add it by hand.
+- Module 'app' depends on the library 'ui-graphics-android-1.13.1.aar', which has no Maven coordinate to write into a Gradle build file. Add it by hand.
 
 The Android SDK location is not exported: Android Studio writes `local.properties`
 on the first sync, or set `sdk.dir` there yourself.

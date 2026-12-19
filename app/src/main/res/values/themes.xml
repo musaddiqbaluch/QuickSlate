@@ -7,53 +7,7 @@
         <item name="android:navigationBarColor">@android:color/transparent</item>
         <item name="android:windowSplashScreenBackground">@color/ic_launcher_background</item>
         <item name="android:enforceNavigationBarContrast">false</item>
-    </style>
 
-    <!-- Tile card -->
-    <style name="Widget.QuickSlate.Tile" parent="Widget.Material3.CardView.Filled">
-        <item name="cardBackgroundColor">?attr/colorSurfaceContainerLow</item>
-        <item name="cardCornerRadius">28dp</item>
-        <item name="cardElevation">0dp</item>
-        <item name="android:clickable">true</item>
-        <item name="android:focusable">true</item>
-    </style>
-
-    <!-- Tile content -->
-    <style name="Widget.QuickSlate.TileContent" parent="">
-        <item name="android:layout_width">match_parent</item>
-        <item name="android:layout_height">wrap_content</item>
-        <item name="android:orientation">vertical</item>
-        <item name="android:gravity">center</item>
-        <item name="android:minHeight">136dp</item>
-        <item name="android:padding">16dp</item>
-    </style>
-
-    <!-- Tile icon -->
-    <style name="Widget.QuickSlate.TileIcon" parent="">
-        <item name="android:layout_width">48dp</item>
-        <item name="android:layout_height">48dp</item>
-        <item name="android:padding">12dp</item>
-        <item name="android:background">@drawable/bg_tile_icon</item>
-        <item name="android:tint">?attr/colorOnPrimary</item>
-        <item name="android:scaleType">fitCenter</item>
-        <item name="android:importantForAccessibility">no</item>
-    </style>
-
-    <!-- Tile label: Material 3 Title Small, autosized between the dimens bounds. -->
-    <style name="Widget.QuickSlate.TileLabel" parent="">
-        <item name="android:layout_width">match_parent</item>
-        <item name="android:layout_height">wrap_content</item>
-        <item name="android:paddingTop">16dp</item>
-        <item name="android:gravity">center</item>
-        <item name="android:textAlignment">center</item>
-        <item name="android:textAppearance">@style/TextAppearance.Material3.TitleSmall</item>
-        <item name="android:textColor">?attr/colorOnSurface</item>
-        <item name="android:maxLines">1</item>
-        <item name="android:ellipsize">end</item>
-        <item name="autoSizeTextType">uniform</item>
-        <item name="autoSizeMinTextSize">@dimen/tile_label_text_min</item>
-        <item name="autoSizeMaxTextSize">@dimen/tile_label_text_max</item>
-        <item name="autoSizeStepGranularity">@dimen/tile_label_text_step</item>
     </style>
 
     <!-- Settings screen title -->
@@ -139,6 +93,37 @@
         <item name="android:textColor">?attr/colorOnSurface</item>
     </style>
 
+    <!-- Toolbar text action: Title Large role, 18sp, no ripple -->
+    <style name="Widget.QuickSlate.ToolbarAction" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minWidth">@dimen/toolbar_action_min_size</item>
+        <item name="android:minHeight">@dimen/toolbar_action_min_size</item>
+        <item name="android:paddingStart">@dimen/toolbar_action_padding_horizontal</item>
+        <item name="android:paddingEnd">@dimen/toolbar_action_padding_horizontal</item>
+        <item name="android:gravity">center</item>
+        <item name="android:background">@null</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:textAppearance">?attr/textAppearanceTitleLarge</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+    </style>
+
+    <!-- Dialog body: Body Large (16sp) -->
+    <style name="Widget.QuickSlate.DialogBody" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textAppearance">?attr/textAppearanceBodyLarge</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+    </style>
+
+    <!-- Dialog note: Body Medium (14sp) -->
+    <style name="Widget.QuickSlate.DialogNote" parent="Widget.QuickSlate.DialogBody">
+        <item name="android:layout_marginTop">@dimen/shizuku_dialog_paragraph_spacing</item>
+        <item name="android:textAppearance">?attr/textAppearanceBodyMedium</item>
+    </style>
+
     <!-- Settings row subtitle -->
     <style name="Widget.QuickSlate.SettingsRowSubtitle" parent="">
         <item name="android:layout_width">wrap_content</item>
@@ -202,6 +187,215 @@
         <item name="android:navigationBarColor">@android:color/transparent</item>
         <item name="android:enforceStatusBarContrast">false</item>
         <item name="android:enforceNavigationBarContrast">false</item>
+    </style>
+
+    <!-- ===== Home tile list ===== -->
+
+    <!-- Row shapes: large corners on the outside of a group, small corners between rows. -->
+    <style name="ShapeAppearance.QuickSlate.RowFirst" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSizeTopLeft">@dimen/tile_row_corner_large</item>
+        <item name="cornerSizeTopRight">@dimen/tile_row_corner_large</item>
+        <item name="cornerSizeBottomLeft">@dimen/tile_row_corner_small</item>
+        <item name="cornerSizeBottomRight">@dimen/tile_row_corner_small</item>
+    </style>
+
+    <style name="ShapeAppearance.QuickSlate.RowMiddle" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/tile_row_corner_small</item>
+    </style>
+
+    <style name="ShapeAppearance.QuickSlate.RowLast" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSizeTopLeft">@dimen/tile_row_corner_small</item>
+        <item name="cornerSizeTopRight">@dimen/tile_row_corner_small</item>
+        <item name="cornerSizeBottomLeft">@dimen/tile_row_corner_large</item>
+        <item name="cornerSizeBottomRight">@dimen/tile_row_corner_large</item>
+    </style>
+
+    <!-- Tile row card -->
+    <style name="Widget.QuickSlate.TileRow" parent="Widget.Material3.CardView.Filled">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginBottom">@dimen/tile_row_gap</item>
+        <item name="cardBackgroundColor">?attr/colorSurfaceContainerLow</item>
+        <item name="cardElevation">0dp</item>
+        <item name="cardPreventCornerOverlap">false</item>
+        <item name="strokeWidth">0dp</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <style name="Widget.QuickSlate.TileRow.First">
+        <item name="shapeAppearance">@style/ShapeAppearance.QuickSlate.RowFirst</item>
+    </style>
+
+    <style name="Widget.QuickSlate.TileRow.Middle">
+        <item name="shapeAppearance">@style/ShapeAppearance.QuickSlate.RowMiddle</item>
+    </style>
+
+    <style name="Widget.QuickSlate.TileRow.Last">
+        <item name="shapeAppearance">@style/ShapeAppearance.QuickSlate.RowLast</item>
+    </style>
+
+    <!-- Row content: icon on the left, title and description on the right -->
+    <style name="Widget.QuickSlate.TileRowContent" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">@dimen/tile_row_min_height</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:paddingStart">@dimen/tile_row_padding_horizontal</item>
+        <item name="android:paddingEnd">@dimen/tile_row_padding_horizontal</item>
+        <item name="android:paddingTop">@dimen/tile_row_padding_vertical</item>
+        <item name="android:paddingBottom">@dimen/tile_row_padding_vertical</item>
+    </style>
+
+    <!-- Row icon: same circlee shape and colors as before -->
+    <style name="Widget.QuickSlate.TileRowIcon" parent="">
+        <item name="android:layout_width">@dimen/tile_row_icon_size</item>
+        <item name="android:layout_height">@dimen/tile_row_icon_size</item>
+        <item name="android:padding">@dimen/tile_row_icon_padding</item>
+        <item name="android:tint">?attr/colorOnPrimary</item>
+        <item name="android:scaleType">fitCenter</item>
+        <item name="android:importantForAccessibility">no</item>
+    </style>
+
+    <style name="Widget.QuickSlate.TileRowText" parent="">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_marginStart">@dimen/tile_row_text_margin_start</item>
+        <item name="android:orientation">vertical</item>
+    </style>
+
+    <!-- Title: Material 3 Title Medium -->
+    <style name="Widget.QuickSlate.TileRowTitle" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textAppearance">?attr/textAppearanceTitleMedium</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+    </style>
+
+    <!-- Display-only switch: the whole row is the tap target -->
+    <style name="Widget.QuickSlate.TileRowSwitch" parent="Widget.Material3.CompoundButton.MaterialSwitch">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginStart">@dimen/tile_row_text_margin_start</item>
+        <item name="android:clickable">false</item>
+        <item name="android:focusable">false</item>
+        <item name="android:importantForAccessibility">no</item>
+    </style>
+
+    <!-- Description: Material 3 Body Medium, one short line -->
+    <style name="Widget.QuickSlate.TileRowDescription" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">@dimen/tile_row_description_spacing</item>
+        <item name="android:textAppearance">?attr/textAppearanceBodyMedium</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+    </style>
+
+    <!-- Section header: Material 3 Label Large, capitals -->
+    <style name="Widget.QuickSlate.TileSectionHeader" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginStart">@dimen/tile_section_margin_start</item>
+        <item name="android:layout_marginTop">@dimen/tile_section_margin_top</item>
+        <item name="android:layout_marginBottom">@dimen/tile_section_margin_bottom</item>
+        <item name="android:textAppearance">?attr/textAppearanceLabelLarge</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:letterSpacing">0.1</item>
+        <item name="android:accessibilityHeading">true</item>
+    </style>
+
+    <!-- ===== USB mode screen ===== -->
+
+    <style name="ShapeAppearance.QuickSlate.UsbCard" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/tile_row_corner_large</item>
+    </style>
+
+    <!-- One card holding all options; the rows inside are the tap targets -->
+    <style name="Widget.QuickSlate.UsbCard" parent="Widget.Material3.CardView.Filled">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="cardBackgroundColor">?attr/colorSurfaceContainerLow</item>
+        <item name="cardElevation">0dp</item>
+        <item name="cardPreventCornerOverlap">false</item>
+        <item name="contentPaddingTop">@dimen/usb_mode_card_padding_vertical</item>
+        <item name="contentPaddingBottom">@dimen/usb_mode_card_padding_vertical</item>
+        <item name="strokeWidth">0dp</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.QuickSlate.UsbCard</item>
+    </style>
+
+    <style name="Widget.QuickSlate.UsbRow" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">@dimen/usb_mode_row_min_height</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:paddingStart">@dimen/tile_row_padding_horizontal</item>
+        <item name="android:paddingEnd">@dimen/usb_mode_row_padding_end</item>
+        <item name="android:background">?attr/selectableItemBackground</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <!-- Round icon holder; its color is animated in code (UsbModeList) -->
+    <style name="Widget.QuickSlate.UsbRowBubble" parent="">
+        <item name="android:layout_width">@dimen/usb_mode_bubble_size</item>
+        <item name="android:layout_height">@dimen/usb_mode_bubble_size</item>
+        <item name="android:layout_marginEnd">@dimen/usb_mode_bubble_margin_end</item>
+        <item name="android:background">@drawable/bg_usb_mode_icon</item>
+    </style>
+
+    <style name="Widget.QuickSlate.UsbRowIcon" parent="">
+        <item name="android:layout_width">@dimen/usb_mode_icon_size</item>
+        <item name="android:layout_height">@dimen/usb_mode_icon_size</item>
+        <item name="android:layout_gravity">center</item>
+        <item name="android:importantForAccessibility">no</item>
+    </style>
+
+    <!-- Option label: Material 3 Title Medium -->
+    <style name="Widget.QuickSlate.UsbRowTitle" parent="">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:textAppearance">?attr/textAppearanceTitleMedium</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+    </style>
+
+    <!-- Display only: the whole row is the tap target. A pressed row passes
+         its press to this radio, which draws its own ripple. -->
+    <style name="Widget.QuickSlate.UsbRowRadio" parent="Widget.Material3.CompoundButton.RadioButton">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:clickable">false</item>
+        <item name="android:focusable">false</item>
+        <item name="android:importantForAccessibility">no</item>
+    </style>
+
+    <!-- Wavy loading bar; the wave itself is configured in UsbModeList -->
+    <style name="Widget.QuickSlate.UsbProgress" parent="Widget.Material3.LinearProgressIndicator">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:indeterminate">true</item>
+        <item name="android:visibility">invisible</item>
+        <item name="trackThickness">@dimen/usb_mode_wave_thickness</item>
+        <item name="trackCornerRadius">@dimen/usb_mode_wave_corner</item>
+    </style>
+
+    <!-- Caption under the card: Material 3 Body Medium -->
+    <style name="Widget.QuickSlate.UsbCaption" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginStart">@dimen/usb_mode_caption_margin_horizontal</item>
+        <item name="android:layout_marginEnd">@dimen/usb_mode_caption_margin_horizontal</item>
+        <item name="android:layout_marginTop">@dimen/usb_mode_caption_margin_top</item>
+        <item name="android:textAppearance">?attr/textAppearanceBodyMedium</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
     </style>
 
 </resources>

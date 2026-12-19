@@ -2,6 +2,6 @@
 <resources>
     <color name="primary">#FF6750A4</color>
     <color name="on_primary">#FFFFFFFF</color>
-        <color name="ic_launcher_background">#FFEADDFF</color>
+    <color name="ic_launcher_background">#FFEADDFF</color>
     <color name="ic_launcher_foreground">#FF6750A4</color>
 </resources>

@@ -41,12 +41,15 @@ Designed with simplicity and efficiency in mind, QuickSlate keeps its functional
 
 - **Quick Settings integration:** Access supported system settings directly from the notification shade.
 - **Convenient shortcuts:** Open device settings without navigating through multiple menus.
+- **Shizuku support:** Provides access to additional system-level functionality through Shizuku.
+- **Shizu Isolation:** Integrates the Shizu Isolation feature directly into QuickSlate, eliminating the need for a separate application.
+- **Always Wake tile:** Keep your device awake using a dedicated Quick Settings tile powered by Shizuku.
 - **Lightweight:** Focused functionality without unnecessary background processes.
 - **Haptic feedback:** Optional touch feedback with configurable intensity.
 - **Privacy-focused:** No analytics, tracking, or data collection.
 - **Offline operation:** Core functionality works locally without an internet connection.
 
-The availability of individual settings shortcuts may vary depending on the Android version and device manufacturer.
+The availability of individual settings shortcuts may vary depending on the Android version, device manufacturer, and granted permissions. Features requiring Shizuku need a properly configured and authorized Shizuku service.
 
 ## Installation
 
@@ -60,11 +63,14 @@ The availability of individual settings shortcuts may vary depending on the Andr
 
 Once added, the tiles can be used directly from the notification shade.
 
+**Note:** Shizuku-dependent features require Shizuku to be installed, running, and authorized. Other QuickSlate features can be used without Shizuku where supported.
+
 ## Compatibility
 
 - **Minimum Android version:** Android 8.0 (API 26).
 - **Recommended:** Android 10 and later.
 - Requires Android support for custom Quick Settings tile services.
+- **Shizuku:** Required for features that rely on Shizuku-powered functionality.
 - Some shortcuts may behave differently or be unavailable on certain devices due to manufacturer-specific settings implementations.
 
 ## Privacy
@@ -79,6 +85,8 @@ QuickSlate is designed to operate locally and avoid unnecessary access to user d
 ## Permissions
 
 QuickSlate requests only the permissions required by its implemented functionality. It does not request broad storage access or unnecessary access to personal data.
+
+Shizuku authorization is required for features that use its system-level capabilities. Users remain in control of granting or revoking this authorization through Shizuku.
 
 ## Open Source License
 
